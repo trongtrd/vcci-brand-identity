@@ -59,6 +59,12 @@ function Meta(m)
     local lang = m.lang and pandoc.utils.stringify(m.lang):sub(1, 2) or 'vi'
     if lang == 'vi' then m['abstract-title'] = 'Tóm tắt' end
   end
+  -- PDF: Pandoc escapes the "_" of _extensions in this path ("\_extensions/..."). Typst before 0.15 read the backslash as a
+  -- path separator on Windows; Typst 0.15 (Quarto 1.10) stops with an error. Raw Typst is written as it is.
+  if quarto.doc.is_format('typst') and m.bibliographystyle then
+    local path = pandoc.utils.stringify(m.bibliographystyle):gsub('\\', '/')
+    m.bibliographystyle = pandoc.MetaInlines({ pandoc.RawInline('typst', path) })
+  end
   if m.cover == false then m['vcci-no-cover'] = true end
   if m['back-cover'] == false then m['vcci-no-back-cover'] = true end
   return m

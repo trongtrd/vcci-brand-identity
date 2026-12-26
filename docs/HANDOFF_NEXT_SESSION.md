@@ -2,7 +2,7 @@
 
 **Dự án:** Bộ nhận diện thương hiệu VCCI (Liên đoàn Thương mại và Công nghiệp Việt Nam)
 **Chủ dự án:** Truong Duc Trong. Trao đổi bằng **tiếng Việt**.
-**Trạng thái (10/10/2026):** v1.1 của bộ nhận diện đã duyệt (thêm Sky, thang sắc độ, màu trạng thái, chương Dữ liệu và biểu đồ, theme màu Office mới). Extension Quarto `quarto-vcci/` xong cả bước 0–6: báo cáo, working paper, tờ trình; theme biểu đồ cho Python, R, Stata; font JetBrains Mono cho mã. Bản 1.0.0 đã phát hành tại [trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto) (công khai); repo đổi tên từ `quarto-vcci` ngày 10/10/2026 (GitHub chuyển hướng tên cũ), còn thư mục nguồn trong repo này vẫn là `quarto-vcci/` vì trang 34 của tài liệu hướng dẫn nhắc tên thư mục đó, sinh bằng `quarto-vcci/release.py`; bản sao làm việc của repo phát hành ở `C:\GitHub Projects\vcci-quarto`. Hướng dẫn thương hiệu 37 trang. Repo bộ nhận diện này: [trongtrd/vcci-brand-identity](https://github.com/trongtrd/vcci-brand-identity) (công khai), nhánh `main`. Xem `docs/PLAN_QUARTO_VCCI.md` (mục 10–15) và `quarto-vcci/README.md`.
+**Trạng thái (26/12/2026):** v1.1 của bộ nhận diện đã duyệt (thêm Sky, thang sắc độ, màu trạng thái, chương Dữ liệu và biểu đồ, theme màu Office mới). Extension Quarto `quarto-vcci/` xong cả bước 0–6: báo cáo, working paper, tờ trình; theme biểu đồ cho Python, R, Stata; font JetBrains Mono cho mã. Bản 1.0.1 (sửa lỗi xuất PDF với Quarto 1.10) đã phát hành tại [trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto) (công khai); repo đổi tên từ `quarto-vcci` ngày 10/10/2026 (GitHub chuyển hướng tên cũ), còn thư mục nguồn trong repo này vẫn là `quarto-vcci/` vì trang 34 của tài liệu hướng dẫn nhắc tên thư mục đó, sinh bằng `quarto-vcci/release.py`; bản sao làm việc của repo phát hành ở `C:\GitHub Projects\vcci-quarto`. Hướng dẫn thương hiệu 37 trang. Repo bộ nhận diện này: [trongtrd/vcci-brand-identity](https://github.com/trongtrd/vcci-brand-identity) (công khai), nhánh `main`. Xem `docs/PLAN_QUARTO_VCCI.md` (mục 10–15) và `quarto-vcci/README.md`.
 
 ---
 
@@ -37,7 +37,7 @@
 - Bản logo đỏ không thuộc hệ thống.
 - VCCI **không** bị ràng buộc bởi Nghị định 30/2020; được thiết kế tự do.
 - Không sao chép tài sản thương hiệu của tổ chức khác (ví dụ ANU); chỉ tham khảo cách tổ chức.
-- VCCI đã cho phép chia sẻ công khai repo này.
+- Đây không phải bộ nhận diện chính thức của VCCI. Không viết rằng VCCI đã cho phép hay phê duyệt bộ này.
 
 ## 4. Môi trường và lưu ý kỹ thuật
 
@@ -48,7 +48,9 @@
 - **Font Lora và Be Vietnam Pro đã được cài trên máy này**, nên việc nhúng font chưa được kiểm chứng trên máy không có font.
 - Với pptxgenjs, tên slide master phải là **ASCII**. Tên có dấu làm hỏng tên file ảnh bên trong file và PowerPoint sẽ từ chối mở. Tên tiếng Việt được gán lại trong `tools/ppt/finalize.py`, theo `tools/ppt/layout_names.json`.
 - `build/` là thư mục trung gian, git bỏ qua. `.statamcp/` là log debug do máy chủ MCP Stata tự tạo; vô hại, git bỏ qua, có thể xóa.
-- Phần mềm cho `quarto-vcci`: Quarto 1.9 (có Typst), Python 3.14 (matplotlib, Jupyter, fontTools, PyMuPDF), R 4.6.1 (ggplot2 4.0, svglite, ragg, systemfonts; chưa có reticulate), Stata MP 19 (`C:\Program Files\StataNow19\StataMP-64.exe`). Các bẫy kỹ thuật đã gặp ghi ở mục 14 của `docs/PLAN_QUARTO_VCCI.md`.
+- Phần mềm cho `quarto-vcci`: Quarto 1.10.19 (Typst 0.15; trong PATH) và 1.9.38 (`%LOCALAPPDATA%\Programs\Quarto`), Python 3.14 (matplotlib, Jupyter, fontTools, PyMuPDF), R 4.6.1 (ggplot2 4.0, svglite, ragg, systemfonts; chưa có reticulate), Stata MP 19 (`C:\Program Files\StataNow19\StataMP-64.exe`). Các bẫy kỹ thuật đã gặp ghi ở mục 14 của `docs/PLAN_QUARTO_VCCI.md`.
+- **Ảnh chuẩn (lớp 5) đang lệch vì Poppler:** `pdftoppm` tìm thấy trên máy (MiKTeX, 24.04) vẽ logo và nét mảnh khác bản đã tạo ảnh chuẩn tháng 10. Bố cục không đổi: PDF mẫu tháng 10 và PDF dựng lại bằng Quarto 1.9 trùng từng điểm ảnh khi vẽ bằng cùng một Poppler. Cần chủ dự án duyệt trước khi chạy `--update-baseline`.
+- **Kernel Jupyter `python3`** chưa được khai báo trên máy, nên tài liệu thử `charts-py` báo lỗi. Khai báo bằng `python -m ipykernel install --user`, hoặc trỏ `JUPYTER_PATH` tới một thư mục có `kernels/python3/kernel.json`.
 - `tools/assets/build_assets.py` xóa và dựng lại cả `02_Colour`, nên theme biểu đồ đặt ở `06_Templates/Charts`.
 - `example/` chứa tài liệu thật của chủ dự án để thử skill; git bỏ qua, **không** đưa lên GitHub.
 - **GitHub CLI** 2.102.0 (`C:\Program Files\GitHub CLI\gh.exe`; terminal mở trước khi cài chưa có trong PATH, trong PowerShell gọi bằng `& "…\gh.exe"`) đã đăng nhập tài khoản `trongtrd`. Git Credential Manager có sẵn; git identity: `Trong Truong <trongtrd@gmail.com>`.
@@ -61,7 +63,7 @@
 | 3 | Chạy lại pipeline icon (`tools/icons`) | Đường dẫn đã được sửa sau khi đổi cấu trúc nhưng chưa chạy lại. Cần thêm `svgpathtools`, `requests` và `sharp`. Không ảnh hưởng bộ icon đã bàn giao. |
 | 4 | Xem lại nội dung | Nhờ VCCI duyệt các đoạn định vị và giọng điệu trong hướng dẫn (trang 3–4). Mã Pantone cần nhà in đề xuất từ CMYK. |
 | 5 | Mở rộng skill `vcci-brand` | Đã có báo cáo Word, bài trình bày PowerPoint, phần C (Quarto và theme biểu đồ). Tiếp theo: vẽ lại biểu đồ dạng ảnh trong báo cáo Word theo bảng màu VCCI; thư, thư mời. |
-| 8 | Thử skill trong Codex và Antigravity | `tools/install_skill.py` cài skill theo thư mục mà tài liệu chính thức của OpenAI (`~/.agents/skills`) và Google (`~/.gemini/config/skills`, `.agents/skills`) ghi (10/2026); đã kiểm bằng `tools/test_install_skill.py` (15/15) nhưng chưa chạy thật trong hai công cụ này vì máy chưa cài. |
+| 8 | Thử skill trong Antigravity | Đã cài bằng `tools/install_skill.py antigravity`, chưa chạy thật. Đã chạy thật ngày 26/12/2026 (Word thô → báo cáo, bỏ bước `finalize`): plugin Claude Code cài từ GitHub; Codex khi gọi thẳng `$vcci-brand`. Máy có quá nhiều skill thì Codex bỏ bớt danh sách và không tự nhận ra skill này. |
 | 6 | (Tùy chọn) Mở rộng | Ví dụ template Excel, chữ ký email, nền Zoom/Teams, mẫu bài mạng xã hội, chứng nhận. |
 
 ## 6. Cách làm việc đã thống nhất với chủ dự án

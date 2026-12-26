@@ -17,9 +17,9 @@ Bộ mẫu này giúp viết báo cáo, working paper và tờ trình theo bộ 
 
 | Loại tài liệu | Dùng khi | Bản mẫu |
 |---|---|---|
-| **Báo cáo** (`vcci-report`) | Báo cáo tư vấn, báo cáo nghiên cứu: có bìa, mục lục, chương, bìa sau | [PDF](examples/report.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.0.0/report.docx) |
-| **Working paper** (`vcci-wp`) | Bài nghiên cứu: số hiệu, tóm tắt song ngữ, mã JEL, trích dẫn APA | [PDF](examples/wp.pdf) · [tiếng Anh](examples/wp-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.0.0/wp.docx) |
-| **Tờ trình** (`vcci-memo`) | Văn bản đệ trình nội bộ 1–2 trang: Gửi, Từ, Về việc, chữ ký | [PDF](examples/memo.pdf) · [tiếng Anh](examples/memo-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.0.0/memo.docx) |
+| **Báo cáo** (`vcci-report`) | Báo cáo tư vấn, báo cáo nghiên cứu: có bìa, mục lục, chương, bìa sau | [PDF](examples/report.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.0.1/report.docx) |
+| **Working paper** (`vcci-wp`) | Bài nghiên cứu: số hiệu, tóm tắt song ngữ, mã JEL, trích dẫn APA | [PDF](examples/wp.pdf) · [tiếng Anh](examples/wp-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.0.1/wp.docx) |
+| **Tờ trình** (`vcci-memo`) | Văn bản đệ trình nội bộ 1–2 trang: Gửi, Từ, Về việc, chữ ký | [PDF](examples/memo.pdf) · [tiếng Anh](examples/memo-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.0.1/memo.docx) |
 | **Biểu đồ** | Theme cho matplotlib (Python), ggplot2 (R), Stata | [PDF](examples/charts.pdf) |
 
 ## Mục lục
@@ -42,7 +42,7 @@ Cuối trang: [Người thực hiện và cách trích dẫn](#người-thực-h
 
 **Bắt buộc: Quarto** (miễn phí, có bản cho Windows, macOS và Linux).
 
-1. Tải và cài từ [quarto.org/docs/get-started](https://quarto.org/docs/get-started/). Cần bản 1.6 trở lên; bộ mẫu đã được thử với Quarto 1.9.
+1. Tải và cài từ [quarto.org/docs/get-started](https://quarto.org/docs/get-started/). Cần bản 1.6 trở lên; bộ mẫu đã được thử với Quarto 1.9 và 1.10.
 2. Mở một cửa sổ dòng lệnh **mới** (xem cách mở ở bước 2) và gõ:
    ```bash
    quarto --version
@@ -308,7 +308,7 @@ Lệnh này chỉ thay thư mục `_extensions/`, không đụng tới các file
 **Dùng cố định một phiên bản** (chẳng hạn khi sau này cần xuất lại tài liệu y hệt):
 
 ```bash
-quarto use template trongtrd/vcci-quarto@v1.0.0
+quarto use template trongtrd/vcci-quarto@v1.0.1
 ```
 
 **Tên cũ của repo:** trước ngày 10/10/2026, repo này tên là `quarto-vcci`. Các lệnh dùng tên cũ (`quarto use template trongtrd/quarto-vcci`, `quarto add trongtrd/quarto-vcci`) vẫn chạy vì GitHub tự chuyển sang tên mới, nhưng nên dùng tên mới.
@@ -334,6 +334,7 @@ format:
 | Tên tác giả Việt bị đảo hay viết tắt trong tài liệu tham khảo | Đặt tên trong ngoặc nhọn kép trong file `.bib` (mục 7). |
 | Nguồn tài liệu bị in vào giữa câu (báo cáo, tờ trình) | Viết trích dẫn trong ngoặc vuông: `[@khoa]`. |
 | Mục lục bản Word trống | Nhấp vào mục lục, nhấn F9. |
+| Xuất PDF báo `path must not contain a backslash` (Quarto 1.10) | Đang dùng bộ mẫu 1.0.0. Chạy `quarto add trongtrd/vcci-quarto` trong thư mục dự án để lên bản mới. |
 | Bảng rộng bị chia cột không đều | Cho nhiều dấu `-` hơn ở cột có chữ dài (mục 3). |
 
 Vẫn chưa được? Hãy báo lỗi tại mục [Issues](https://github.com/trongtrd/vcci-quarto/issues) của repo, kèm lệnh đã chạy và thông báo lỗi.
@@ -344,14 +345,14 @@ Bộ mẫu do **Trương Đức Trọng** phát triển và thiết kế, dựa 
 
 Nếu bộ mẫu có ích cho công việc của bạn, có thể ghi nguồn như sau (trên GitHub, nút **Cite this repository** ở cột bên phải cũng cho sẵn hai dạng này):
 
-> Trương Đức Trọng (2026). *vcci-quarto: Mẫu tài liệu VCCI cho Quarto* (phiên bản 1.0.0). https://github.com/trongtrd/vcci-quarto
+> Trương Đức Trọng (2026). *vcci-quarto: Mẫu tài liệu VCCI cho Quarto* (phiên bản 1.0.1). https://github.com/trongtrd/vcci-quarto
 
 ```bibtex
 @software{truong2026vcciquarto,
   author  = {{Trương Đức Trọng}},
   title   = {vcci-quarto: Mẫu tài liệu VCCI cho Quarto},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   url     = {https://github.com/trongtrd/vcci-quarto}
 }
 ```

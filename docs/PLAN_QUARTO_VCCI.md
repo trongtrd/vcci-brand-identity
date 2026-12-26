@@ -406,4 +406,4 @@ Mỗi bước kết thúc bằng một lần bạn duyệt. Không chuyển bư�
 - Lần chạy đầy đủ (Word thật, R, Stata): **469/469 đạt**.
 - Cài từ GitHub (`@v1.0.0` và bản mới nhất): **14/14 đạt** mỗi lần.
 
-**Phát hành bản sau:** quy trình 5 bước ở mục "Phát hành" của `quarto-vcci/README.md`.
+**Phát hành bản sau:** quy trình 5 bước ở mục "Phát hành" của `quarto-vcci/DEVELOPMENT.md`.

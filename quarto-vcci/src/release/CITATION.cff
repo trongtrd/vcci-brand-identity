@@ -4,8 +4,8 @@ title: "vcci-quarto: Mẫu tài liệu VCCI cho Quarto"
 type: software
 authors:
   - name: "Trương Đức Trọng"
-version: "1.0.0"
-date-released: "2026-10-10"
+version: "1.0.1"
+date-released: "2026-12-26"
 repository-code: "https://github.com/trongtrd/vcci-quarto"
 url: "https://github.com/trongtrd/vcci-quarto"
 license: MIT

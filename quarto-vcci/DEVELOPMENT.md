@@ -59,7 +59,7 @@ python quarto-vcci/tests/run_tests.py
    - Sau đó Microsoft Word mở file và xuất PDF. PDF đó phải khổ A4, mọi chữ theo font thương hiệu (trừ ký hiệu đầu dòng và phương trình).
    - Lớp này tự bỏ qua khi Word đang mở tài liệu của bạn, hoặc khi chạy với `--no-word`.
 5. **So ảnh:** mỗi trang PDF được so với ảnh chuẩn đã duyệt trong `tests/baseline/`, theo từng ô 32 × 32 điểm ảnh (khoảng 16 mm), nên chỉ một từ thay đổi cũng bị phát hiện. Trang lệch thì báo kèm ảnh khác biệt (`diff-*.png`). Thay đổi cố ý đã được duyệt thì chạy lại với `--update-baseline`.
-6. **Cài đặt:** xuất repo phát hành (`release.py`) vào thư mục tạm, rồi cài như người dùng bằng `quarto use template` và `quarto add` vào thư mục trống. Phải có đủ tài liệu mẫu và theme biểu đồ; extension giống hệt bản dựng, đúng phiên bản; không có file mà `.quartoignore` loại; mọi mẫu dựng được. `--install-from trongtrd/vcci-quarto@v1.0.0` chạy riêng lớp này với bản trên GitHub.
+6. **Cài đặt:** xuất repo phát hành (`release.py`) vào thư mục tạm, rồi cài như người dùng bằng `quarto use template` và `quarto add` vào thư mục trống. Phải có đủ tài liệu mẫu và theme biểu đồ; extension giống hệt bản dựng, đúng phiên bản; không có file mà `.quartoignore` loại; mọi mẫu dựng được. `--install-from trongtrd/vcci-quarto@v1.0.1` chạy riêng lớp này với bản trên GitHub.
 7. **Tự kiểm:** các tài liệu trong `tests/selftest/` phải bị đúng kiểm tra tương ứng bắt lỗi.
 8. **Biểu đồ:**
    - Bộ biểu đồ mẫu (cột có điểm nhấn, đường, cột chồng, phân tán, sáu chuỗi, bảng nhiệt) được vẽ bằng cả ba theme.
