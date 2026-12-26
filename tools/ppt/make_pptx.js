@@ -11,11 +11,10 @@ const ART = (n) => A('build', 'ppt', 'art', n);
 const OUT = A('build', 'ppt', 'out'); fs.mkdirSync(OUT, { recursive: true });
 
 const C = { blue: '264896', gold: 'FFCD00', bronze: 'CC713C', ink2: '9C570C', deep: '0B1A4F', tint: 'E7ECF6', ink: '161A26',
-            slate: '5C6478', stone: 'E6E1D5', ivory: 'F4F0E6', paper: 'FBF9F4', white: 'FFFFFF', mist: 'C9D3EA' };
+            slate: '5C6478', stone: 'E6E1D5', ivory: 'F4F0E6', paper: 'FBF9F4', white: 'FFFFFF', mist: 'C9D3EA', sky: '8FA6D6' };
 const F = { serif: 'Lora', serifMed: 'Lora Medium', sans: 'Be Vietnam Pro', sansSemi: 'Be Vietnam Pro SemiBold' };
 const LOGO = A('brand-assets', '01_Logo', 'PNG', 'VCCI_Logo_Primary_1200px.png');            // 1200 x 361
 const PLATE = A('brand-assets', '01_Logo', 'PNG', 'VCCI_Logo_Primary_Plate_1200px.png');      // plate version
-const HERO = (v, n) => A('brand-assets', '05_Icons', 'Hero', 'PNG', v, `VCCI_Hero_${n}_512px.png`);
 const ICON = (n) => A('brand-assets', '05_Icons', 'UI', 'PNG', 'Blue', `VCCI_UI_${n}_96px.png`);
 
 const W = 13.333, H = 7.5, L = 0.8, R = W - 0.8, CW = R - L;   // content width 11.733 in
@@ -47,13 +46,12 @@ const TITLE = (o = {}) => ph('title', 'title', L, 0.5, CW - 1.7, 0.95, 'Tiêu đ
 const RULE = goldRule(L, 1.62);
 
 // =============================================================== LAYOUTS
-// 01 light cover
-pptx.defineSlideMaster({ title: 'L01', background: { path: ART('cover_light.png') }, objects: [
+// 01 light cover. The gold arc is in the artwork, so there is no gold rule.
+pptx.defineSlideMaster({ title: 'L01', background: { path: ART('cover_light.jpg') }, objects: [
   img(LOGO, L, 0.75, 3.4, 3.4 * LOGO_AR),
-  goldRule(L, 2.55),
-  ph('title', 'title', L, 2.75, 6.9, 1.9, 'Tên bài trình bày', titleOpts({ fontSize: 36, valign: 'top' })),
-  ph('subtitleEN', 'body', L, 4.75, 6.9, 0.6, 'English title (optional)', { fontFace: F.serif, italic: true, fontSize: 17, color: C.slate }),
-  ph('meta', 'body', L, 6.25, 6.9, 0.55, 'Người trình bày · Sự kiện · Hà Nội, ngày/tháng/năm', { fontFace: F.sans, fontSize: 13, color: C.slate, valign: 'bottom' }),
+  ph('title', 'title', L, 2.5, 6.1, 2.15, 'Tên bài trình bày', titleOpts({ fontSize: 38, valign: 'top' })),
+  ph('subtitleEN', 'body', L, 4.85, 5.3, 0.8, 'English title (optional)', { fontFace: F.serif, italic: true, fontSize: 18, color: C.slate, valign: 'top' }),
+  ph('meta', 'body', L, 6.2, 4.8, 0.6, 'Người trình bày · Sự kiện · Hà Nội, ngày/tháng/năm', { fontFace: F.sans, fontSize: 13, color: C.slate, valign: 'bottom' }),
 ] });
 // 02 agenda
 lightMaster('L02', [
@@ -102,21 +100,22 @@ lightMaster('L10', [TITLE(), RULE]);
 lightMaster('L11', []);
 
 // 12 event cover (blue): logo on paper plate
-blueMaster('L12', 'blue_event.png', [
+blueMaster('L12', 'blue_event.jpg', [
   img(PLATE, L, 0.7, 3.4, 3.4 * 476 / 1200),
-  goldRule(L, 2.75),
-  ph('title', 'title', L, 2.95, 7.6, 2.0, 'Tên sự kiện', titleOpts({ fontSize: 44, color: C.white, valign: 'top' })),
-  ph('subtitleEN', 'body', L, 5.0, 7.6, 0.6, 'English event name', { fontFace: F.serif, italic: true, fontSize: 18, color: C.mist }),
-  ph('meta', 'body', L, 6.25, 7.6, 0.55, 'Hà Nội · ngày/tháng/năm', { fontFace: F.sans, fontSize: 13, color: C.mist, valign: 'bottom' })], false);
-// 13 section divider
-blueMaster('L13', 'blue_section.png', [
-  ph('num', 'body', L, 1.05, 3.5, 1.5, '01', { fontFace: F.serifMed, fontSize: 88, color: C.gold, valign: 'bottom' }),
-  ph('title', 'title', L, 2.75, 7.6, 1.9, 'Tên chương', titleOpts({ fontSize: 40, color: C.white, valign: 'top' })),
-  ph('subtitleEN', 'body', L, 4.75, 7.6, 0.6, 'Chapter title in English', { fontFace: F.serif, italic: true, fontSize: 17, color: C.mist }),
-  ph('icon', 'pic', 10.75 - 0.85, 3.75 - 0.85, 1.7, 1.7, 'Hero icon')]);
+  ph('title', 'title', L, 2.75, 6.5, 2.1, 'Tên sự kiện', titleOpts({ fontSize: 40, color: C.white, valign: 'top' })),
+  ph('subtitleEN', 'body', L, 5.0, 5.3, 0.8, 'English event name', { fontFace: F.serif, italic: true, fontSize: 18, color: C.mist, valign: 'top' }),
+  ph('meta', 'body', L, 6.2, 4.8, 0.6, 'Hà Nội · ngày/tháng/năm', { fontFace: F.sans, fontSize: 13, color: C.mist, valign: 'bottom' })], false);
+// 13 section divider: which part we are in is said by the label and by the gold arc on the track
+blueMaster('L13', 'blue_section.jpg', [
+  ph('num', 'body', L, 2.1, 5, 0.4, 'PHẦN 1 / 3', labelOpts({ fontSize: 13, color: C.sky })),
+  ph('title', 'title', L, 2.65, 6.2, 1.95, 'Tên chương', titleOpts({ fontSize: 44, color: C.white, valign: 'top' })),
+  ph('subtitleEN', 'body', L, 4.8, 5.1, 0.9, 'Chapter title in English', { fontFace: F.serif, italic: true, fontSize: 18, color: C.mist, valign: 'top' })]);
+// the gold arc of part k of n: a PowerPoint arc whose two yellow handles set where it starts and ends
+const partArc = (s, k, n) => s.addShape('arc', { x: (1500 - 711) / 120, y: (1010 - 711) / 120, w: 1422 / 120, h: 1422 / 120, objectName: 'Cung vàng',
+  angleRange: [188 + 83 * (k - 1) / n, 188 + 83 * k / n], line: { color: C.gold, width: 3.6 } });
 // 14 key figures
 const kW = (CW - 2 * 0.5) / 3;
-blueMaster('L14', 'blue_plain.png', [
+blueMaster('L14', 'blue_plain.jpg', [
   ph('title', 'title', L, 0.6, CW, 0.9, 'Số liệu nổi bật', titleOpts({ fontSize: 28, color: C.white })),
   ...[0, 1, 2].flatMap(i => {
     const x = L + i * (kW + 0.5);
@@ -125,12 +124,12 @@ blueMaster('L14', 'blue_plain.png', [
             ph(`label${i + 1}`, 'body', x, 4.1, kW, 1.6, 'Mô tả ngắn cho con số', { fontFace: F.sans, fontSize: 16, color: C.mist, valign: 'top' })];
   })]);
 // 15 statement
-blueMaster('L15', 'blue_plain.png', [
+blueMaster('L15', 'blue_plain.jpg', [
   goldRule(L, 1.75),
   ph('title', 'title', L, 2.0, 10.4, 3.2, 'Một câu thông điệp lớn, tối đa ba dòng.', titleOpts({ fontSize: 44, color: C.white, valign: 'top' })),
   ph('note', 'body', L, 5.5, 8, 0.5, 'Ghi chú hoặc nguồn', { fontFace: F.sans, fontSize: 14, color: C.mist })]);
 // 16 quote
-blueMaster('L16', 'blue_plain.png', [
+blueMaster('L16', 'blue_plain.jpg', [
   { text: { text: '“', options: { x: L - 0.05, y: 0.75, w: 1.2, h: 1.4, fontFace: F.serif, fontSize: 120, color: C.gold, margin: 0 } } },
   ph('title', 'title', L, 2.05, 10.4, 2.8, 'Nội dung trích dẫn, tối đa bốn dòng.', titleOpts({ fontFace: F.serif, italic: true, fontSize: 32, color: C.white, valign: 'top' })),
   ph('who', 'body', L, 5.2, 8, 0.9, 'Họ và tên\nChức danh, đơn vị', { fontFace: F.sans, fontSize: 14, color: C.mist })]);
@@ -138,10 +137,10 @@ blueMaster('L16', 'blue_plain.png', [
 pptx.defineSlideMaster({ title: 'L17', background: { color: C.blue }, slideNumber: sldNum('B9C6E4'), objects: [
   rect(0, 0, W, H - 1.15, C.stone),
   ph('pic', 'pic', 0, 0, W, H - 1.15, 'Chèn ảnh'),
-  { image: { path: ART('blue_plain.png'), x: 0, y: H - 1.15, w: W, h: 1.15, sizing: { type: 'crop', x: 0, y: H - 1.15, w: W, h: 1.15 } } },
+  { image: { path: ART('blue_plain.jpg'), x: 0, y: H - 1.15, w: W, h: 1.15, sizing: { type: 'crop', x: 0, y: H - 1.15, w: W, h: 1.15 } } },
   ph('caption', 'body', L, H - 1.0, CW - 1.2, 0.7, 'Chú thích ảnh', { fontFace: F.sans, fontSize: 14, color: C.white, valign: 'middle' })] });
 // 18 closing
-blueMaster('L18', 'blue_closing.png', [
+blueMaster('L18', 'blue_closing.jpg', [
   ph('title', 'title', 6.9, 1.2, 5.6, 1.4, 'Cảm ơn', titleOpts({ fontSize: 54, color: C.white })),
   ph('subtitleEN', 'body', 6.9, 2.65, 5.6, 0.6, 'Thank you', { fontFace: F.serif, italic: true, fontSize: 20, color: C.mist }),
   img(LOGO, 7.3, 4.0, 2.6, 2.6 * LOGO_AR),
@@ -159,11 +158,11 @@ if (SAMPLES !== 'none') {
 let s = S('L01');
 s.addText('Môi trường kinh doanh Việt Nam 2026: góc nhìn từ doanh nghiệp', { placeholder: 'title' });
 s.addText('Vietnam business environment 2026: the enterprise perspective', { placeholder: 'subtitleEN' });
-s.addText('[Họ và tên] · Diễn đàn Doanh nghiệp 2026 · Hà Nội, 12/12/2026', { placeholder: 'meta' });
+s.addText('[Họ và tên] · Diễn đàn Doanh nghiệp 2026\nHà Nội, 12/12/2026', { placeholder: 'meta' });
 note(s, 'Layout 01 – Bìa sáng. Dùng cho họp, làm việc với đối tác, bài gửi đọc. Tiêu đề tối đa 3 dòng.');
 
 s = S('L12');
-s.addText('Diễn đàn Doanh nghiệp Việt Nam 2026', { placeholder: 'title' });
+s.addText('Diễn đàn Doanh\u00a0nghiệp Việt\u00a0Nam\u00a02026', { placeholder: 'title' });
 s.addText('Vietnam Business Forum 2026', { placeholder: 'subtitleEN' });
 s.addText('Trung tâm Hội nghị Quốc gia · Hà Nội · 12/12/2026', { placeholder: 'meta' });
 note(s, 'Layout 12 – Bìa sự kiện (nền xanh). Logo luôn nằm trên ô nền sáng. Dùng cho sân khấu, màn hình LED.');
@@ -179,11 +178,11 @@ s.addText([
 note(s, 'Layout 02 – Chương trình / Mục lục.');
 
 s = S('L13');
-s.addText('01', { placeholder: 'num' });
+s.addText('PHẦN 1 / 3', { placeholder: 'num' });
 s.addText('Bức tranh môi trường kinh doanh', { placeholder: 'title' });
 s.addText('The business environment at a glance', { placeholder: 'subtitleEN' });
-s.addImage({ path: HERO('Gold-on-dark', '03_business-environment-reform'), placeholder: 'icon', x: 10.75 - 0.85, y: 3.75 - 0.85, w: 1.7, h: 1.7 });
-note(s, 'Layout 13 – Chuyển chương. Đổi hero icon theo chủ đề: nhấp chuột phải vào icon → Change Picture → chọn file trong 05_Icons/Hero/PNG/Gold-on-dark.');
+partArc(s, 1, 3);
+note(s, 'Layout 13 – Chuyển chương. Cung vàng cho biết bài đang ở phần nào. Mỗi phần: nhân đôi slide này (Ctrl+D), sửa dòng PHẦN 1 / 3 và tiêu đề, rồi nhấp vào cung vàng và kéo hai chấm vàng ở hai đầu cung đến vị trí của phần đó trên đường cung mảnh.');
 
 s = S('L03');
 s.addText('Những phát hiện chính', { placeholder: 'title' });

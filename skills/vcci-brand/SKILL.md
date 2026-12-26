@@ -50,7 +50,7 @@ Ví dụ: [examples/sample-report.md](examples/sample-report.md) → [examples/s
 
 2. **Biên tập cấu trúc** trong `deck.md`, theo [references/ppt-markdown.md](references/ppt-markdown.md):
    - Front matter: `title`, `subtitle`, `presenter`, `footer`, `cover` (`light` cho họp và bài gửi đọc, `event` cho hội nghị, sân khấu), `end_title`, `contact`. Không đưa bìa và slide cảm ơn của bản gốc vào phần thân: script tự dựng.
-   - Bản gốc có phần lớn (01, 02, 03…) thì thêm slide chuyển chương `# Tên phần {icon=…}`.
+   - Bản gốc có phần lớn (01, 02, 03…) thì thêm slide chuyển chương `# Tên phần`; script tự đánh số phần và đặt cung vàng.
    - Mỗi slide `## Tiêu đề {label="…"}`: nhãn nhỏ phía trên tiêu đề của bản gốc (ví dụ "GIAI ĐOẠN 1 · …") đưa vào `label`; câu dẫn dưới tiêu đề vào `::: lead`; dòng nguồn vào `::: source`.
    - Thẻ số liệu → `::: figures`; biểu đồ (kể cả biểu đồ vẽ bằng hình, đọc số từ nhãn) → `::: chart`; hộp chữ có tiêu đề → `::: cards`; chuỗi mũi tên → `::: steps`; hộp ghi chú, hàm ý → `::: note`; danh sách có nhiều cột thông tin → bảng.
    - Giữ nguyên câu chữ. Slide quá nhiều chữ thì tách slide; chỉ rút gọn khi người dùng yêu cầu.

@@ -18,7 +18,7 @@ cover: light
 **03**   Khuyến nghị
 :::
 
-# Bức tranh chung {icon=21}
+# Bức tranh chung
 
 The business environment at a glance
 
@@ -58,7 +58,7 @@ Năm 2025 đạt mức cao nhất (cột vàng).
 Nguồn: số liệu giả lập để minh họa.
 :::
 
-# Những điểm nghẽn chính {icon=4}
+# Những điểm nghẽn chính
 
 ## Đất đai và thanh tra là hai lĩnh vực bị phản ánh nhiều nhất {label="Điểm nghẽn"}
 
@@ -132,7 +132,7 @@ Khó mở rộng đầu tư | Kế hoạch mở rộng bị hoãn
 > Điều doanh nghiệp cần nhất là một môi trường kinh doanh ổn định, minh bạch và có thể dự báo được.
 — [Họ và tên], [Chức danh, doanh nghiệp]
 
-# Khuyến nghị {icon=3}
+# Khuyến nghị
 
 ## Ba nhóm giải pháp ưu tiên {label="Khuyến nghị"}
 

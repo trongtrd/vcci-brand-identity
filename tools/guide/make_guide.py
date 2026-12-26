@@ -709,7 +709,7 @@ P.append(page(9, f'''<h2>Báo cáo <em>từ template</em></h2>
  <p class="small" style="margin-top:5mm">Dùng Styles có sẵn (Title, VCCI Label, Heading 1–3, VCCI Lead, Quote, VCCI Callout, Caption). Đổi hero icon trên bìa theo chủ đề báo cáo bằng lệnh <b>Change Picture</b>. Hướng dẫn đầy đủ: 06_Templates/README.md.</p>'''))
 
 slides = [('ppt-01.png', '01 Bìa sáng', 'Họp, làm việc với đối tác'), ('ppt-02.png', '12 Bìa sự kiện', 'Sân khấu; logo trên ô nền sáng'),
-          ('ppt-04.png', '13 Chuyển chương', 'Số chương, hero icon, hiệu ứng Fade'), ('ppt-05.png', '03 Tiêu đề và nội dung', 'Chữ 18 pt, tối đa 5 ý'),
+          ('ppt-04.png', '13 Chuyển chương', 'Cung vàng cho biết đang ở phần nào'), ('ppt-05.png', '03 Tiêu đề và nội dung', 'Chữ 18 pt, tối đa 5 ý'),
           ('ppt-08.png', '14 Số liệu nổi bật', 'Chỉ con số đầu tiên màu vàng'), ('ppt-09.png', '07 Biểu đồ và bảng', 'Biểu đồ sửa được số liệu, một cột vàng làm điểm nhấn'),
           ('ppt-15.png', '06 Nội dung dày', 'Chữ 14 pt, cho bài gửi để tự đọc'), ('ppt-17.png', '18 Kết thúc', 'Lời cảm ơn và thông tin liên hệ')]
 P.append(page(9, f'''<h2>Trình chiếu <em>từ template</em></h2>

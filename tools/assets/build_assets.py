@@ -150,6 +150,32 @@ def drum(c='#fff', g=GOLD, w=1.0, op=1.0, gop=1.0, R=280):
             x, y = P(a + dd, R * k); s += f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{2.2*w:.2f}"/>'
     return s + '</g>'
 
+def engraving(c='#fff', w=1.35):
+    """The bronze drum as fine line engraving, radius 1000: used large, cropped by the page, tone on tone. No gold in it."""
+    p = lambda r, a: '%.1f %.1f' % P(a, r)
+    circ = lambda r, k: f'<circle r="{r}" stroke-width="{w * k:.2f}"/>'
+    def path(k, d): return f'<path stroke-width="{w * k:.2f}" d="{d}"/>'
+    def ticks(r0, r1, n): return path(.8, ''.join(f'M{p(r0, 2 * math.pi * i / n)}L{p(r1, 2 * math.pi * i / n)}' for i in range(n)))
+    def zigzag(r0, r1, n): return path(.8, 'M' + 'L'.join(p(r1 if i % 2 else r0, math.pi * i / n) for i in range(2 * n)) + 'Z')
+    def tangent(r, n):           # touching circles, each with an inner circle: a Dong Son band
+        s = r * math.sin(math.pi / n); g = ''
+        for i in range(n):
+            x, y = P(2 * math.pi * i / n, r)
+            g += ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{s * k:.1f}"/>' for k in (.96, .42))
+        return f'<g stroke-width="{w * .8:.2f}">{g}</g>'
+    def star(r0, r1, k): return path(k, 'M' + 'L'.join(p(r1 if i % 2 == 0 else r0, math.pi * i / 14 + math.pi / 2) for i in range(28)) + 'Z')
+    chevrons = ''
+    for i in range(14):
+        a = 2 * math.pi * (i + .5) / 14 + math.pi / 2
+        for j in range(1, 6):
+            t, h = 250 + 220 * j / 5, .03 * j
+            chevrons += f'M{p(t, a - h)}L{p(t * .86, a)}L{p(t, a + h)}'
+    return (f'<g fill="none" stroke="{c}">'
+            + circ(1000, 1.6) + circ(988, .7) + ticks(958, 988, 360) + circ(958, .7) + tangent(936, 140) + circ(914, .7) + ticks(886, 914, 330) + circ(886, 1.4)
+            + circ(800, 1.2) + zigzag(772, 800, 150) + circ(772, .7) + zigzag(744, 772, 150) + circ(744, .7) + tangent(723.5, 120) + circ(703, 1.2)
+            + circ(600, 1) + ticks(576, 600, 220) + circ(576, .7) + tangent(557.5, 102) + circ(539, 1.2)
+            + circ(500, .7) + star(150, 470, 1.5) + star(126, 372, .6) + path(.8, chevrons) + circ(92, 1) + '</g>')
+
 def radiance(col=BLUE):
     s = f'<g fill="none" stroke="{col}">'
     s += f'<polygon points="{star_pts(250,70)}" stroke-width="2.2"/><polygon points="{star_pts(190,56)}" stroke-width="1.2" opacity=".55"/>'
@@ -323,6 +349,8 @@ def main():
     graphics = {
         'VCCI_Drum-Ring_Line_Gold-on-Blue': (600, 600, f'<rect x="-300" y="-300" width="600" height="600" fill="{BLUE}"/>' + drum('#fff', GOLD, .9, .22, .75), '-300 -300 600 600'),
         'VCCI_Drum-Ring_Line_Transparent_Blue': (600, 600, drum(BLUE, GOLD, .9, .35, .9), '-300 -300 600 600'),
+        'VCCI_Drum-Engraving_Line_Blue': (2000, 2000, engraving(BLUE), '-1002 -1002 2004 2004'),
+        'VCCI_Drum-Engraving_Line_White': (2000, 2000, engraving('#fff'), '-1002 -1002 2004 2004'),
         'VCCI_Radiance-14_Blue': (600, 600, radiance(BLUE), '-300 -300 600 600'),
         'VCCI_C-Arc_Pattern_Tile': (704, 704, f'<rect width="704" height="704" fill="{HEX["Ivory"]}"/>' + arc_pattern(704, 704, 88, 5), None),
         'VCCI_Drum-Dot_Field': (600, 900, dot_field(600, 900), None),

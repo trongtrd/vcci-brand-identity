@@ -78,7 +78,8 @@ def process():
     # 3a. footer placeholder on the master and on layouts; 4a. transition on the section layout
     f['ppt/slideMasters/slideMaster1.xml'] = add_to_tree(s('ppt/slideMasters/slideMaster1.xml'), footer_sp(9001, '5C6478')).encode('utf-8')
     for n, nm in names.items():
-        x = s(n)
+        # pptxgenjs drops margin: 0 on layout placeholders; without this, text on new slides sits 0.1 in right of the logo and rule
+        x = s(n).replace('<a:bodyPr wrap="square" rtlCol="0">', '<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0">')
         if nm not in NO_FOOTER: x = add_to_tree(x, footer_sp(9001, 'B9C6E4' if nm in BLUE else '5C6478'))
         if nm == SECTION: x = x.replace('</p:clrMapOvr>', '</p:clrMapOvr>' + TRANSITION, 1)
         f[n] = x.encode('utf-8')

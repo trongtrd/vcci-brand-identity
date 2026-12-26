@@ -34,7 +34,8 @@ Các quyết định đã được chủ dự án xác nhận trong quá trình 
 |---|---|
 | Không áp dụng Nghị định 30/2020/NĐ-CP cho thiết kế. | VCCI muốn ấn phẩm sáng tạo và tự do hơn văn bản của cơ quan Nhà nước. |
 | Template Word: letterhead, báo cáo, thư mời; kiểu bảng VCCI Table / Light / Tint; font được nhúng. | Đây là các loại văn bản dùng nhiều nhất. |
-| PowerPoint: 16:9, một file có cả layout sáng và tối, 18 layout, phụ đề tiếng Anh ở bìa và slide chuyển chương, logo chỉ ở bìa và slide kết thúc (cùng góc slide nền sáng), hero icon ở slide chuyển chương, biểu đồ thật, chỗ trống cho ảnh, hiệu ứng Fade chỉ ở slide chuyển chương. | Kết quả phỏng vấn yêu cầu (2 vòng, 12 câu hỏi). |
+| PowerPoint: 16:9, một file có cả layout sáng và tối, 18 layout, phụ đề tiếng Anh ở bìa và slide chuyển chương, logo chỉ ở bìa và slide kết thúc (cùng góc slide nền sáng), biểu đồ thật, chỗ trống cho ảnh, hiệu ứng Fade chỉ ở slide chuyển chương. | Kết quả phỏng vấn yêu cầu (2 vòng, 12 câu hỏi). Hero icon ở slide chuyển chương đã được thay ngày 27/12/2026, xem dòng dưới. |
+| Bìa, slide chuyển chương và slide kết thúc của bài trình bày (PowerPoint và slide HTML) theo hướng "Vầng trống": trống đồng nét khắc mảnh nhô lên từ góc, cùng tông với nền; một cung vàng là điểm nhấn duy nhất, ở slide chuyển chương cho biết bài đang ở phần nào. Không đặt hero icon hay hình khác lên họa tiết trống. | Hero icon đè lên ngôi sao trống đồng tạo hai tâm điểm ở cùng một chỗ. Chủ dự án chọn trong bốn hướng ngày 27/12/2026. |
 
 ## Icon
 

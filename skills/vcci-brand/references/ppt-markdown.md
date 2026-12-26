@@ -21,12 +21,12 @@ end: true                                                # false = không có sl
 ## Slide chuyển chương
 
 ```markdown
-# Kết quả tổng quan {icon=21}
+# Kết quả tổng quan
 
 Dòng phụ đề (tùy chọn), ví dụ tiếng Anh hoặc câu hỏi của phần này.
 ```
 
-Số chương tự đánh 01, 02… (`{number=A}` để đổi). `icon` là hero icon 1–24 (bảng trong [word-markdown.md](word-markdown.md)). Slide chuyển chương có hiệu ứng Fade.
+Script tự ghi "PHẦN 1 / 3" và đặt cung vàng trên họa tiết trống đúng vị trí của phần đó (`{number=A}` để đổi thành "PHẦN A"). Slide chuyển chương có hiệu ứng Fade và không có hero icon; `{icon=…}` trong file cũ được bỏ qua.
 
 ## Slide nội dung
 

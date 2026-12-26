@@ -45,7 +45,7 @@ Hai font Lora và Be Vietnam Pro đã được **nhúng sẵn** trong template, 
 ## Quy tắc giữ nhất quán
 
 - Không thay logo, không đặt logo trực tiếp lên nền xanh hoặc nền ảnh. Phần đầu trang và bìa sau đã được dựng đúng quy tắc.
-- Mỗi trang chỉ có **một điểm nhấn vàng** (gạch vàng dưới tiêu đề chương, một số liệu, hoặc icon).
+- Mỗi trang chỉ có **một điểm nhấn vàng** (gạch vàng dưới tiêu đề chương, cung vàng, một số liệu, hoặc icon).
 - Màu chữ chỉ dùng trong bảng màu VCCI. Muốn dùng màu VCCI ở các tài liệu khác, cài bộ theme màu theo hướng dẫn trong `../README.md`.
 
 ## PowerPoint: `PowerPoint/VCCI_Presentation.potx`
@@ -62,13 +62,13 @@ Khổ 16:9, một file có cả layout nền sáng và nền xanh, font đã nh�
 | Sáng | 08 Ảnh và chữ · 09 Diễn giả | Ảnh thật; giới thiệu 2–4 diễn giả |
 | Sáng | 10 Chỉ có tiêu đề · 11 Trống | Bố cục tự do |
 | Xanh | 12 Bìa sự kiện | Sân khấu, màn hình LED (logo trên ô nền sáng) |
-| Xanh | 13 Chuyển chương | Mở đầu mỗi phần; có hiệu ứng Fade và vị trí hero icon |
+| Xanh | 13 Chuyển chương | Mở đầu mỗi phần; cung vàng cho biết bài đang ở phần nào; có hiệu ứng Fade |
 | Xanh | 14 Số liệu nổi bật · 15 Tuyên bố lớn · 16 Trích dẫn | Đổi nhịp bài trình bày, nhấn mạnh thông điệp |
 | Xanh | 17 Ảnh toàn khung | Ảnh lớn kèm dải chú thích |
 | Xanh | 18 Kết thúc | Lời cảm ơn, logo, thông tin liên hệ |
 
 - **Chân trang:** *Insert → Header & Footer*, nhập tên bài trình bày vào ô *Footer*, đánh dấu *Slide number*, chọn *Apply to All*. Bìa, ảnh toàn khung và slide kết thúc không có chân trang.
-- **Hero icon ở slide chuyển chương:** nhấp chuột phải vào icon → *Change Picture* → chọn file trong `05_Icons/Hero/PNG/Gold-on-dark/`.
+- **Cung vàng ở slide chuyển chương:** nhân đôi slide mẫu (Ctrl+D) cho mỗi phần, sửa dòng "PHẦN 1 / 3" và tiêu đề, rồi nhấp vào cung vàng và kéo hai chấm vàng ở hai đầu cung tới vị trí của phần đó trên đường cung mảnh. Không đặt icon hay ảnh lên họa tiết trống. Slide tạo bằng *New Slide* chỉ có đường cung mảnh: chép cung vàng từ slide mẫu sang.
 - **Ảnh:** nhấp vào biểu tượng trong khung ảnh để chèn; ảnh tự cắt vừa khung. Chỉ dùng ảnh thật.
 - **Biểu đồ:** biểu đồ tự lấy màu theme theo thứ tự VCCI Blue, Sky, Nâu đồng, Slate, Bronze 20 (chuỗi thứ sáu đổi tay sang Deep Navy). Vàng không phải màu chuỗi: muốn nhấn một giá trị, tô riêng cột đó màu vàng (Accent 6) và giữ nhãn số. Trục cột bắt đầu từ 0. Template Word cũng dùng theme này nên biểu đồ chèn trong Word lấy cùng thứ tự màu.
 - **Số liệu nổi bật:** chỉ con số đầu tiên màu vàng (quy tắc một điểm nhấn vàng).

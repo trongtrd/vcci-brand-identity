@@ -353,17 +353,17 @@ class Deck:
             r.font._rPr.set('spc', '120')
         return tb
 
-    def fit_title(self, slide, idx, text, base=30, width=10.0, two_line_cap=None):
+    def fit_title(self, slide, idx, text, base=30, width=10.0, two_line_cap=None, max_lines=2):
         p = self.put(slide, idx, [text])
         if p is None: return
         size = base
         lines = lambda sz: est_lines(text, width, sz, em=0.47)
         if two_line_cap and lines(size) > 1:
             size = two_line_cap      # two lines must stay above the layout's gold rule
-        while size > 18 and lines(size) > 2: size -= 2
+        while size > (30 if max_lines > 2 else 18) and lines(size) > max_lines: size -= 2
         if size != base:
             for r in p.text_frame.paragraphs[0].runs: r.font.size = Pt(size)
-        if lines(size) > 2: self.warn(slide, 'tiêu đề quá dài (hơn 2 dòng); nên rút gọn hoặc chuyển phần sau vào lead')
+        if lines(size) > max_lines: self.warn(slide, f'tiêu đề quá dài (hơn {max_lines} dòng); nên rút gọn hoặc chuyển phần sau vào lead')
 
     def warn(self, slide, msg):
         self.warnings.append(f'Slide {slide._vcci_n}: {msg}')
@@ -428,9 +428,9 @@ class Deck:
     def cover(self, n):
         key = 'event' if self.meta.get('cover', 'light').lower() in ('event', 'dark', 'blue') else 'cover'
         s = self.new(key, n)
-        self.fit_title(s, 102, self.meta.get('title', ''), base=34 if key == 'cover' else 36, width=6.9 if key == 'cover' else 7.6)
-        self.put(s, 103, [self.meta['subtitle']]) if self.meta.get('subtitle') else None
-        self.put(s, 104, [self.meta['presenter']]) if self.meta.get('presenter') else None
+        self.fit_title(s, 101, self.meta.get('title', ''), base=38 if key == 'cover' else 40, width=6.1 if key == 'cover' else 6.5, max_lines=3)
+        self.put(s, 102, [self.meta['subtitle']]) if self.meta.get('subtitle') else None
+        self.put(s, 103, [self.meta['presenter']]) if self.meta.get('presenter') else None
         self.drop_empty(s)
 
     def end(self, n):
@@ -442,14 +442,18 @@ class Deck:
         self.drop_empty(s)
 
     # -- slides
-    def section(self, sd, n, number):
+    def section(self, sd, n, number, total):
+        """Part `number` of `total`: the label says it, and so does the gold arc on the thin track of the background."""
         s = self.new('section', n)
-        self.put(s, 100, [sd['kv'].get('number', f'{number:02d}')])
-        self.fit_title(s, 101, sd['title'], base=40, width=7.6)
+        self.put(s, 100, [f"PHẦN {sd['kv'].get('number', number)}" + ('' if 'number' in sd['kv'] else f' / {total}')])
+        self.fit_title(s, 101, sd['title'], base=44, width=5.6, max_lines=3)   # 6.2 in wide; long Vietnamese words wrap early
         sub = next((b['text'] for b in sd['blocks'] if b['t'] == 'p'), None)
         if sub: self.put(s, 102, [sub])
-        icon = sd['kv'].get('icon')
-        if icon and icon.lower() != 'none': self.replace_ph_with_picture(s, 103, hero_icon(icon), 'fit')
+        arc = s.shapes.add_shape(MSO_SHAPE.ARC, inch(789 / 120), inch(299 / 120), inch(1422 / 120), inch(1422 / 120))
+        arc.name = 'Cung vàng'
+        for i, k in enumerate((number - 1, number)):      # degrees clockwise from three o'clock; python-pptx counts in 100000ths, PowerPoint in 60000ths
+            arc.adjustments[i] = (188 + 83 * k / total) * .6
+        arc.line.color.rgb = rgb(GOLD); arc.line.width = Pt(3.6); arc.fill.background(); arc.shadow.inherit = False
         self.drop_empty(s); self.fade(s); self.notes(s, sd['blocks'])
 
     def choose(self, sd):
@@ -825,16 +829,6 @@ def _no_invert(ser, i):
             dpt.find(qn('c:idx')).addnext(e)
 
 
-def hero_icon(spec):
-    folder = os.path.join(find_brand_root(), 'brand-assets', '05_Icons', 'Hero', 'PNG', 'Gold-on-dark')
-    key = spec.strip().lower()
-    for f in sorted(os.listdir(folder)):
-        m = re.match(r'VCCI_Hero_(\d\d)_(.+)_512px\.png$', f)
-        if m and key in (m.group(1), m.group(1).lstrip('0'), m.group(2)):
-            return os.path.join(folder, f)
-    raise SystemExit(f'Unknown icon "{spec}". Use a number 1-24 or a slug from brand-assets/05_Icons/Hero.')
-
-
 def render(md_path, out_path, template=None):
     text = open(md_path, encoding='utf-8-sig').read()
     meta, body = parse_front(text)
@@ -843,9 +837,11 @@ def render(md_path, out_path, template=None):
     d = Deck(meta, os.path.dirname(os.path.abspath(md_path)), template)
     n = 1
     if meta.get('cover', 'light').lower() != 'none': d.cover(n); n += 1
-    sec = 0
+    sec, parts = 0, sum(sd['kind'] == 'section' for sd in slides)
+    if any(sd['kind'] == 'section' and 'icon' in sd['kv'] for sd in slides):
+        print('Note: {icon=…} on section slides is no longer used; the gold arc shows the part.')
     for sd in slides:
-        if sd['kind'] == 'section': sec += 1; d.section(sd, n, sec)
+        if sd['kind'] == 'section': sec += 1; d.section(sd, n, sec, parts)
         else: d.slide(sd, n)
         n += 1
     if meta.get('end', 'true').lower() not in ('false', 'no', 'none'): d.end(n); n += 1
@@ -854,6 +850,7 @@ def render(md_path, out_path, template=None):
 
 
 def main():
+    for f in (sys.stdout, sys.stderr): f.reconfigure(encoding='utf-8')   # Vietnamese warnings stop a cp1252 console
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('markdown')
     ap.add_argument('-o', '--out')

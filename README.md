@@ -43,7 +43,7 @@ Chi tiết xem trong [tài liệu hướng dẫn](brand-assets/07_Guidelines/VCC
 Repo có sẵn skill [`vcci-brand`](skills/vcci-brand/SKILL.md). Với skill này, agent trình bày lại tài liệu thô theo bộ nhận diện VCCI:
 
 - **Từ file Word thô ra báo cáo VCCI:** bìa trước, mục lục, chương có nhãn và gạch vàng, bảng theo kiểu VCCI, chú thích hình và bảng, chú thích cuối trang, bìa sau.
-- **Từ file PowerPoint thô (hoặc dàn ý) ra bài trình bày VCCI:** dùng 18 layout của template, thêm thẻ số liệu, biểu đồ PowerPoint sửa được số liệu, thẻ nội dung, chuỗi bước, bảng, và slide chuyển chương có hero icon.
+- **Từ file PowerPoint thô (hoặc dàn ý) ra bài trình bày VCCI:** dùng 18 layout của template, thêm thẻ số liệu, biểu đồ PowerPoint sửa được số liệu, thẻ nội dung, chuỗi bước, bảng, và slide chuyển chương có cung vàng cho biết bài đang ở phần nào.
 
 Quy trình có bốn bước:
 

@@ -20,7 +20,7 @@
 | Logo vector giải mã từ file CorelDRAW gốc | `brand-assets/01_Logo` | SVG, PNG, PDF; 6 phiên bản (chính, ô nền sáng, lockup ngang và đứng song ngữ) |
 | Màu | `brand-assets/02_Colour` | Office theme, ASE, CSS, JSON |
 | Font | `brand-assets/03_Fonts` | Lora, Be Vietnam Pro; JetBrains Mono chỉ cho mã nguồn (đều OFL) |
-| Họa tiết trống đồng | `brand-assets/04_Graphics` | 5 họa tiết |
+| Họa tiết trống đồng | `brand-assets/04_Graphics` | 7 họa tiết |
 | Bộ icon v1 | `brand-assets/05_Icons` | 48 UI (dựa trên Lucide) và 24 hero; do agent ChatGPT làm theo `docs/handoff-icons/` |
 | Template Word | `brand-assets/06_Templates/Word` | Letterhead, Báo cáo, Thư mời; kiểu bảng VCCI Table / Light / Tint; font nhúng |
 | Skill cho AI agent `vcci-brand` | `skills/vcci-brand`, `.claude-plugin/`, `AGENTS.md` | Word thô → báo cáo VCCI; PowerPoint thô hoặc dàn ý → bài trình bày VCCI (extract → biên tập Markdown → render → finalize). Đã thử với một tham luận và một bài trình bày thật, cùng hai ví dụ giả lập (06/10/2026) |
