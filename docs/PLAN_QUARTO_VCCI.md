@@ -437,4 +437,10 @@ Mỗi bước kết thúc bằng một lần bạn duyệt. Không chuyển bư�
 - Sau khi thay hoa văn, chạy lại đầy đủ: 519 đạt, 11 trượt, vẫn là 11 mục so ảnh nói trên; trong báo cáo mẫu chỉ bìa trước và bìa sau đổi.
 - Sau khi sửa nhãn biểu đồ bị cắt trên điện thoại, chạy lại phần slide: 102/102 đạt.
 - Bài mẫu dựng bằng Quarto 1.9.38 cũng đạt trên ba màn hình.
-- Chưa thử: điện thoại và máy tính bảng thật (mới giả lập trong Edge); Firefox và Safari.
+- Bài mẫu đạt trên nhân Firefox 157 và WebKit 27.2 của Playwright, ba cỡ màn hình; mã QR đọc được từ ảnh chụp màn hình.
+- Chưa thử: điện thoại và máy tính bảng thật; Safari trên máy Apple.
+
+**Bản 1.1.1 (27/12/2026)**
+- Sửa nhãn "KHẨN" của tờ trình: Typst 0.15 (Quarto 1.10) đặt khung theo chân chữ bên trong, Typst 0.14 theo mép dưới khung, nên nhãn tụt xuống. Nay xếp bằng `grid`; hai bản Quarto cho kết quả trùng từng điểm ảnh với bản đã duyệt tháng 10.
+- Ảnh chuẩn mới cho 11 tài liệu (48 trang), chủ dự án duyệt. So với bản tháng 10 vẽ bằng cùng một Poppler, 15 trang khác: 6 trang bìa do hoa văn mới, 9 trang chỉ khác vạch màu cạnh hộp hoặc đường kẻ mảnh do Quarto 1.10.
+- Chạy đầy đủ trên bản dựng 1.1.1 (Word thật, R, Stata): 573/573 đạt.

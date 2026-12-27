@@ -60,7 +60,7 @@ python quarto-vcci/tests/run_tests.py
    - Sau đó Microsoft Word mở file và xuất PDF. PDF đó phải khổ A4, mọi chữ theo font thương hiệu (trừ ký hiệu đầu dòng và phương trình).
    - Lớp này tự bỏ qua khi Word đang mở tài liệu của bạn, hoặc khi chạy với `--no-word`.
 5. **So ảnh:** mỗi trang PDF được so với ảnh chuẩn đã duyệt trong `tests/baseline/`, theo từng ô 32 × 32 điểm ảnh (khoảng 16 mm), nên chỉ một từ thay đổi cũng bị phát hiện. Trang lệch thì báo kèm ảnh khác biệt (`diff-*.png`). Thay đổi cố ý đã được duyệt thì chạy lại với `--update-baseline`.
-6. **Cài đặt:** xuất repo phát hành (`release.py`) vào thư mục tạm, rồi cài như người dùng bằng `quarto use template` và `quarto add` vào thư mục trống. Phải có đủ tài liệu mẫu và theme biểu đồ; extension giống hệt bản dựng, đúng phiên bản; không có file mà `.quartoignore` loại; mọi mẫu dựng được. `--install-from trongtrd/vcci-quarto@v1.1.0` chạy riêng lớp này với bản trên GitHub.
+6. **Cài đặt:** xuất repo phát hành (`release.py`) vào thư mục tạm, rồi cài như người dùng bằng `quarto use template` và `quarto add` vào thư mục trống. Phải có đủ tài liệu mẫu và theme biểu đồ; extension giống hệt bản dựng, đúng phiên bản; không có file mà `.quartoignore` loại; mọi mẫu dựng được. `--install-from trongtrd/vcci-quarto@v1.1.1` chạy riêng lớp này với bản trên GitHub.
 7. **Slide:**
    - File HTML không cần mạng, tự mang font; mã QR đọc ra đúng địa chỉ.
    - `deck.mjs` điều khiển Edge: in PDF **sau khi** Reveal.js báo dàn trang xong, rồi chạy `slide_probe.js` qua từng slide, từng bước ở ba màn hình: máy chiếu 1600 × 900, điện thoại 390 × 844, máy tính bảng 768 × 1024. Không chữ nào ra khỏi slide, bị khung cắt mất hay đè dòng nguồn; đúng font; chữ đủ lớn; cung vàng đúng phần; mỗi bước mã hiện đúng biểu đồ.

@@ -47,12 +47,13 @@
   grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
     vcci-logo(width: 34mm),
     {
-      if priority != none {
-        box(stroke: 0.6pt + VCCI.bronze-ink, inset: (x: 2.5mm, y: 1.3mm),
-          text(weight: 700, size: 7pt, tracking: 0.18em, fill: VCCI.bronze-ink, upper(priority)))
-        h(4mm)
+      let name = text(font: VCCI-FONT.display, size: 20pt, weight: 500, fill: VCCI.blue, upper(if label != none { label } else { L("memo") }))
+      if priority == none { name } else {
+        // a grid, not one line of text: Typst 0.15 (Quarto 1.10) sets a box on the baseline of its text, 0.14 on its lower edge
+        grid(columns: 2, column-gutter: 4mm, align: bottom,
+          box(stroke: 0.6pt + VCCI.bronze-ink, inset: (x: 2.5mm, y: 1.3mm),
+            text(weight: 700, size: 7pt, tracking: 0.18em, fill: VCCI.bronze-ink, upper(priority))), name)
       }
-      text(font: VCCI-FONT.display, size: 20pt, weight: 500, fill: VCCI.blue, upper(if label != none { label } else { L("memo") }))
     })
   v(3mm)
   line(length: 100%, stroke: 0.4pt + VCCI.stone)

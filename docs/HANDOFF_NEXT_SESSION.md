@@ -50,7 +50,7 @@
 - Với pptxgenjs, tên slide master phải là **ASCII**. Tên có dấu làm hỏng tên file ảnh bên trong file và PowerPoint sẽ từ chối mở. Tên tiếng Việt được gán lại trong `tools/ppt/finalize.py`, theo `tools/ppt/layout_names.json`.
 - `build/` là thư mục trung gian, git bỏ qua. `.statamcp/` là log debug do máy chủ MCP Stata tự tạo; vô hại, git bỏ qua, có thể xóa.
 - Phần mềm cho `quarto-vcci`: Quarto 1.10.19 (Typst 0.15; trong PATH) và 1.9.38 (`%LOCALAPPDATA%\Programs\Quarto`), Python 3.14 (matplotlib, Jupyter, fontTools, PyMuPDF), R 4.6.1 (ggplot2 4.0, svglite, ragg, systemfonts; chưa có reticulate), Stata MP 19 (`C:\Program Files\StataNow19\StataMP-64.exe`). Các bẫy kỹ thuật đã gặp ghi ở mục 14 của `docs/PLAN_QUARTO_VCCI.md`.
-- **Ảnh chuẩn (lớp 5) đang lệch vì Poppler:** `pdftoppm` tìm thấy trên máy (MiKTeX, 24.04) vẽ logo và nét mảnh khác bản đã tạo ảnh chuẩn tháng 10. Bố cục không đổi: PDF mẫu tháng 10 và PDF dựng lại bằng Quarto 1.9 trùng từng điểm ảnh khi vẽ bằng cùng một Poppler. Cần chủ dự án duyệt trước khi chạy `--update-baseline`.
+- **Ảnh chuẩn (lớp 5)** được tạo lại ngày 27/12/2026 (chủ dự án duyệt) bằng Poppler 24.04 của MiKTeX và Quarto 1.10.19. Đổi Poppler thì ảnh lệch dù bố cục không đổi. Khi đó dựng cả bản cũ và bản mới, vẽ bằng cùng một Poppler rồi so; đừng quy hết cho Poppler, vì lỗi thật có thể lẫn trong đó (nhãn "KHẨN" của tờ trình từng bị bỏ sót như vậy).
 - **Kernel Jupyter `python3`** chưa được khai báo trên máy, nên tài liệu thử `charts-py` báo lỗi. Khai báo bằng `python -m ipykernel install --user`, hoặc trỏ `JUPYTER_PATH` tới một thư mục có `kernels/python3/kernel.json`.
 - `tools/assets/build_assets.py` xóa và dựng lại cả `02_Colour`, nên theme biểu đồ đặt ở `06_Templates/Charts`.
 - `example/` chứa tài liệu thật của chủ dự án để thử skill; git bỏ qua, **không** đưa lên GitHub.
@@ -65,8 +65,7 @@
 | 4 | Xem lại nội dung | Nhờ VCCI duyệt các đoạn định vị và giọng điệu trong hướng dẫn (trang 3–4). Mã Pantone cần nhà in đề xuất từ CMYK. |
 | 5 | Mở rộng skill `vcci-brand` | Đã có báo cáo Word, bài trình bày PowerPoint, phần C (Quarto và theme biểu đồ). Tiếp theo: vẽ lại biểu đồ dạng ảnh trong báo cáo Word theo bảng màu VCCI; thư, thư mời. |
 | 8 | Thử skill trong Antigravity | Đã cài bằng `tools/install_skill.py antigravity`, chưa chạy thật. Đã chạy thật ngày 26/12/2026 (Word thô → báo cáo, bỏ bước `finalize`): plugin Claude Code cài từ GitHub; Codex khi gọi thẳng `$vcci-brand`. Máy có quá nhiều skill thì Codex bỏ bớt danh sách và không tự nhận ra skill này. |
-| 9 | Nhờ chuyên gia trống Đông Sơn xem họa tiết | Trống trong logo là bản cách điệu; họa tiết của bộ nhận diện đi đúng đường nét của logo nhưng chưa có chuyên gia xem. Nên làm trước khi dùng chính thức. |
-| 10 | Thử slide HTML trên thiết bị thật | Chưa thử trên điện thoại, máy tính bảng, Firefox và Safari. |
+| 10 | Thử slide HTML trên thiết bị thật | Bài mẫu đã đạt trên nhân Firefox 157 và WebKit 27.2 (nhân của Safari) của Playwright, ở ba cỡ màn hình (27/12/2026). Chưa thử trên điện thoại, máy tính bảng thật và Safari trên máy Apple. |
 | 6 | (Tùy chọn) Mở rộng | Ví dụ template Excel, chữ ký email, nền Zoom/Teams, mẫu bài mạng xã hội, chứng nhận. |
 
 ## 6. Cách làm việc đã thống nhất với chủ dự án

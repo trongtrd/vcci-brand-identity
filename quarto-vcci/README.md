@@ -19,10 +19,10 @@ Bài trình bày là một file HTML, trình chiếu bằng trình duyệt và x
 
 | Loại tài liệu | Dùng khi | Bản mẫu |
 |---|---|---|
-| **Báo cáo** (`vcci-report`) | Báo cáo tư vấn, báo cáo nghiên cứu: có bìa, mục lục, chương, bìa sau | [PDF](examples/report.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.0/report.docx) |
-| **Working paper** (`vcci-wp`) | Bài nghiên cứu: số hiệu, tóm tắt song ngữ, mã JEL, trích dẫn APA | [PDF](examples/wp.pdf) · [tiếng Anh](examples/wp-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.0/wp.docx) |
-| **Tờ trình** (`vcci-memo`) | Văn bản đệ trình nội bộ 1–2 trang: Gửi, Từ, Về việc, chữ ký | [PDF](examples/memo.pdf) · [tiếng Anh](examples/memo-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.0/memo.docx) |
-| **Bài trình bày** (`vcci-slides`) | Trình chiếu bằng trình duyệt: bìa, trang mở đầu phần, thẻ số liệu, biểu đồ, slide kết có mã QR | [PDF](examples/slides.pdf) · [HTML](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.0/slides.html) (tải về rồi mở) |
+| **Báo cáo** (`vcci-report`) | Báo cáo tư vấn, báo cáo nghiên cứu: có bìa, mục lục, chương, bìa sau | [PDF](examples/report.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.1/report.docx) |
+| **Working paper** (`vcci-wp`) | Bài nghiên cứu: số hiệu, tóm tắt song ngữ, mã JEL, trích dẫn APA | [PDF](examples/wp.pdf) · [tiếng Anh](examples/wp-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.1/wp.docx) |
+| **Tờ trình** (`vcci-memo`) | Văn bản đệ trình nội bộ 1–2 trang: Gửi, Từ, Về việc, chữ ký | [PDF](examples/memo.pdf) · [tiếng Anh](examples/memo-en.pdf) · [Word](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.1/memo.docx) |
+| **Bài trình bày** (`vcci-slides`) | Trình chiếu bằng trình duyệt: bìa, trang mở đầu phần, thẻ số liệu, biểu đồ, slide kết có mã QR | [PDF](examples/slides.pdf) · [HTML](https://github.com/trongtrd/vcci-quarto/releases/download/v1.1.1/slides.html) (tải về rồi mở) |
 | **Biểu đồ** | Theme cho matplotlib (Python), ggplot2 (R), Stata | [PDF](examples/charts.pdf) |
 
 ## Mục lục
@@ -386,7 +386,7 @@ Lệnh này chỉ thay thư mục `_extensions/`, không đụng tới các file
 **Dùng cố định một phiên bản** (chẳng hạn khi sau này cần xuất lại tài liệu y hệt):
 
 ```bash
-quarto use template trongtrd/vcci-quarto@v1.1.0
+quarto use template trongtrd/vcci-quarto@v1.1.1
 ```
 
 **Tên cũ của repo:** trước ngày 10/10/2026, repo này tên là `quarto-vcci`. Các lệnh dùng tên cũ (`quarto use template trongtrd/quarto-vcci`, `quarto add trongtrd/quarto-vcci`) vẫn chạy vì GitHub tự chuyển sang tên mới, nhưng nên dùng tên mới.
@@ -427,14 +427,14 @@ Bộ mẫu do **Trương Đức Trọng** phát triển và thiết kế, dựa 
 
 Nếu bộ mẫu có ích cho công việc của bạn, có thể ghi nguồn như sau (trên GitHub, nút **Cite this repository** ở cột bên phải cũng cho sẵn hai dạng này):
 
-> Trương Đức Trọng (2026). *vcci-quarto: Mẫu tài liệu VCCI cho Quarto* (phiên bản 1.1.0). https://github.com/trongtrd/vcci-quarto
+> Trương Đức Trọng (2026). *vcci-quarto: Mẫu tài liệu VCCI cho Quarto* (phiên bản 1.1.1). https://github.com/trongtrd/vcci-quarto
 
 ```bibtex
 @software{truong2026vcciquarto,
   author  = {{Trương Đức Trọng}},
   title   = {vcci-quarto: Mẫu tài liệu VCCI cho Quarto},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.1.1},
   url     = {https://github.com/trongtrd/vcci-quarto}
 }
 ```
