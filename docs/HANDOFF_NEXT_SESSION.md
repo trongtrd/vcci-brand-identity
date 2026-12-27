@@ -2,7 +2,7 @@
 
 **Dự án:** Bộ nhận diện thương hiệu VCCI (Liên đoàn Thương mại và Công nghiệp Việt Nam)
 **Chủ dự án:** Truong Duc Trong. Trao đổi bằng **tiếng Việt**.
-**Trạng thái (26/12/2026):** v1.1 của bộ nhận diện đã duyệt (thêm Sky, thang sắc độ, màu trạng thái, chương Dữ liệu và biểu đồ, theme màu Office mới). Extension Quarto `quarto-vcci/` xong cả bước 0–6: báo cáo, working paper, tờ trình; theme biểu đồ cho Python, R, Stata; font JetBrains Mono cho mã. Bản 1.0.1 (sửa lỗi xuất PDF với Quarto 1.10) đã phát hành tại [trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto) (công khai); repo đổi tên từ `quarto-vcci` ngày 10/10/2026 (GitHub chuyển hướng tên cũ), còn thư mục nguồn trong repo này vẫn là `quarto-vcci/` vì trang 34 của tài liệu hướng dẫn nhắc tên thư mục đó, sinh bằng `quarto-vcci/release.py`; bản sao làm việc của repo phát hành ở `C:\GitHub Projects\vcci-quarto`. Hướng dẫn thương hiệu 37 trang. Repo bộ nhận diện này: [trongtrd/vcci-brand-identity](https://github.com/trongtrd/vcci-brand-identity) (công khai), nhánh `main`. Xem `docs/PLAN_QUARTO_VCCI.md` (mục 10–15) và `quarto-vcci/README.md`.
+**Trạng thái (27/12/2026):** v1.1 của bộ nhận diện đã duyệt (thêm Sky, thang sắc độ, màu trạng thái, chương Dữ liệu và biểu đồ, theme màu Office mới). Extension Quarto `quarto-vcci/` có bốn định dạng: báo cáo, working paper, tờ trình và bài trình bày HTML (`vcci-slides`, Reveal.js); theme biểu đồ cho Python, R, Stata; font JetBrains Mono cho mã. Bản 1.1.0 (thêm `vcci-slides`; hoa văn trống lấy từ logo gốc) đã phát hành tại [trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto) (công khai); repo đổi tên từ `quarto-vcci` ngày 10/10/2026 (GitHub chuyển hướng tên cũ), còn thư mục nguồn trong repo này vẫn là `quarto-vcci/` vì trang 34 của tài liệu hướng dẫn nhắc tên thư mục đó, sinh bằng `quarto-vcci/release.py`; bản sao làm việc của repo phát hành ở `C:\GitHub Projects\vcci-quarto`. Hướng dẫn thương hiệu 37 trang. Repo bộ nhận diện này: [trongtrd/vcci-brand-identity](https://github.com/trongtrd/vcci-brand-identity) (công khai), nhánh `main`. Xem `docs/PLAN_QUARTO_VCCI.md` (mục 10–16) và `quarto-vcci/README.md`.
 
 ---
 
@@ -20,13 +20,13 @@
 | Logo vector giải mã từ file CorelDRAW gốc | `brand-assets/01_Logo` | SVG, PNG, PDF; 6 phiên bản (chính, ô nền sáng, lockup ngang và đứng song ngữ) |
 | Màu | `brand-assets/02_Colour` | Office theme, ASE, CSS, JSON |
 | Font | `brand-assets/03_Fonts` | Lora, Be Vietnam Pro; JetBrains Mono chỉ cho mã nguồn (đều OFL) |
-| Họa tiết trống đồng | `brand-assets/04_Graphics` | 7 họa tiết |
+| Họa tiết trống đồng | `brand-assets/04_Graphics` | Trống đồng nét viền (xanh, trắng), mặt trời 14 cánh, cung chữ C, trường chấm. Trống và mặt trời lấy nguyên đường nét từ logo; `python tools/assets/check_motifs.py` đối chiếu |
 | Bộ icon v1 | `brand-assets/05_Icons` | 48 UI (dựa trên Lucide) và 24 hero; do agent ChatGPT làm theo `docs/handoff-icons/` |
 | Template Word | `brand-assets/06_Templates/Word` | Letterhead, Báo cáo, Thư mời; kiểu bảng VCCI Table / Light / Tint; font nhúng |
 | Skill cho AI agent `vcci-brand` | `skills/vcci-brand`, `.claude-plugin/`, `AGENTS.md` | Word thô → báo cáo VCCI; PowerPoint thô hoặc dàn ý → bài trình bày VCCI (extract → biên tập Markdown → render → finalize). Đã thử với một tham luận và một bài trình bày thật, cùng hai ví dụ giả lập (06/10/2026) |
 | Template PowerPoint | `brand-assets/06_Templates/PowerPoint` | 16:9, 18 layout, 17 slide mẫu, font nhúng |
 | Hướng dẫn thương hiệu | `brand-assets/07_Guidelines` | PDF 37 trang, tiếng Việt, A4 ngang; trang 34 về Quarto và biểu đồ |
-| Extension Quarto `quarto-vcci` | `quarto-vcci/` | `vcci-report`, `vcci-wp`, `vcci-memo`; PDF bằng Typst và Word; mẫu trong `templates/`, kết quả trong `examples/`; bộ kiểm thử 8 lớp (`tests/run_tests.py`) |
+| Extension Quarto `quarto-vcci` | `quarto-vcci/` | `vcci-report`, `vcci-wp`, `vcci-memo` (PDF bằng Typst và Word), `vcci-slides` (HTML); mẫu trong `templates/`, kết quả trong `examples/`; bộ kiểm thử 9 lớp (`tests/run_tests.py`) |
 | Theme biểu đồ | `quarto-vcci/charts/`, bản sao ở `brand-assets/06_Templates/Charts/` | matplotlib, ggplot2, Stata; sinh từ `brand-tokens.json` bằng `quarto-vcci/build.py` |
 | Bảng nhận diện (poster) | `board/` | HTML và bản xuất PNG 2×, PDF, ảnh xem trước |
 
@@ -34,6 +34,7 @@
 
 - Logo chỉ một phiên bản màu: chữ **VCCI Blue #264896 (CMYK 100/80/0/0)**, trống đồng màu gốc, trên nền sáng.
 - **Không bao giờ** dùng logo chữ trắng (kiêng kị văn hóa), logo chữ vàng, hay trống đồng đứng riêng thay logo. Trên nền tối, đặt logo trên **ô nền sáng** (Paper #FBF9F4, lề trong x = bán kính trống ≈ 0,26 chiều cao chữ).
+- **Không tự vẽ hoa văn trống đồng.** Chỉ dùng file trong `04_Graphics`; không thêm, không bớt, không lật gương.
 - Bản logo đỏ không thuộc hệ thống.
 - VCCI **không** bị ràng buộc bởi Nghị định 30/2020; được thiết kế tự do.
 - Không sao chép tài sản thương hiệu của tổ chức khác (ví dụ ANU); chỉ tham khảo cách tổ chức.
@@ -64,6 +65,8 @@
 | 4 | Xem lại nội dung | Nhờ VCCI duyệt các đoạn định vị và giọng điệu trong hướng dẫn (trang 3–4). Mã Pantone cần nhà in đề xuất từ CMYK. |
 | 5 | Mở rộng skill `vcci-brand` | Đã có báo cáo Word, bài trình bày PowerPoint, phần C (Quarto và theme biểu đồ). Tiếp theo: vẽ lại biểu đồ dạng ảnh trong báo cáo Word theo bảng màu VCCI; thư, thư mời. |
 | 8 | Thử skill trong Antigravity | Đã cài bằng `tools/install_skill.py antigravity`, chưa chạy thật. Đã chạy thật ngày 26/12/2026 (Word thô → báo cáo, bỏ bước `finalize`): plugin Claude Code cài từ GitHub; Codex khi gọi thẳng `$vcci-brand`. Máy có quá nhiều skill thì Codex bỏ bớt danh sách và không tự nhận ra skill này. |
+| 9 | Nhờ chuyên gia trống Đông Sơn xem họa tiết | Trống trong logo là bản cách điệu; họa tiết của bộ nhận diện đi đúng đường nét của logo nhưng chưa có chuyên gia xem. Nên làm trước khi dùng chính thức. |
+| 10 | Thử slide HTML trên thiết bị thật | Chưa thử trên điện thoại, máy tính bảng, Firefox và Safari. |
 | 6 | (Tùy chọn) Mở rộng | Ví dụ template Excel, chữ ký email, nền Zoom/Teams, mẫu bài mạng xã hội, chứng nhận. |
 
 ## 6. Cách làm việc đã thống nhất với chủ dự án

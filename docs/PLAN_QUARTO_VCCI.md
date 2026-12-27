@@ -10,7 +10,7 @@ Ngày: 10/10/2026. Trạng thái: **chủ dự án đã duyệt (10/10/2026)**, 
 | Định dạng | Ba loại tài liệu trong **một** extension: báo cáo tư vấn (`vcci-report`), working paper (`vcci-wp`), memo (`vcci-memo`). |
 | Đầu ra | **PDF bằng Typst** là bản chính. **Word (.docx)** để đồng nghiệp sửa, dựa trên template `VCCI_Report.dotx`. |
 | Thứ tự | Báo cáo → working paper → memo. Mỗi loại được chủ dự án duyệt rồi mới làm loại tiếp theo. |
-| Không làm (giai đoạn này) | Xuất HTML hay website; bản LaTeX; slide (đã có template PowerPoint). |
+| Không làm (giai đoạn này) | Xuất HTML hay website; bản LaTeX; slide (đã có template PowerPoint; từ bản 1.1.0 có thêm slide HTML, mục 16). |
 
 ## 2. Học từ Monash và ANU
 
@@ -407,3 +407,34 @@ Mỗi bước kết thúc bằng một lần bạn duyệt. Không chuyển bư�
 - Cài từ GitHub (`@v1.0.0` và bản mới nhất): **14/14 đạt** mỗi lần.
 
 **Phát hành bản sau:** quy trình 5 bước ở mục "Phát hành" của `quarto-vcci/DEVELOPMENT.md`.
+
+## 16. Bản 1.1.0 (27/12/2026): định dạng slide `vcci-slides`
+
+**Quyết định của chủ dự án**
+- Duyệt làm định dạng slide bằng Reveal.js, bên cạnh template PowerPoint.
+- Bìa và trang mở đầu phần theo phương án "Vầng trống", giống template PowerPoint.
+- Hoa văn trống ở mọi sản phẩm lấy nguyên đường nét từ logo gốc, thể hiện bằng nét viền. Bản đầu của "Vầng trống" và "Vòng trống" của bản 1.0 là hình tự vẽ, có chi tiết sai so với trống Ngọc Lũ, nên đã bỏ. Kiểm tra bằng `python tools/assets/check_motifs.py`.
+
+**Đã có**
+- `src/formats/vcci-slides/`: một file HTML tự mang font, phương trình MathML, không cần mạng; khung dọc cho điện thoại và máy tính bảng; PDF có chân trang và số trang.
+- Theme biểu đồ có cỡ cho slide: R tự nhận ra, Python `vcci.use(slides=True)`, Stata `scale(1.6)`.
+- Mẫu `templates/slides.qmd`; tài liệu thử `slides-all`; hai tài liệu cố tình lỗi `slides-broken`, `slides-size-font`.
+- Không làm nút chuyển Việt–Anh: mỗi file một ngôn ngữ (`lang: en`).
+
+**Lỗi tìm thấy khi làm bộ kiểm tra**
+
+| Lỗi | Cách sửa |
+|---|---|
+| `msedge --print-to-pdf` không chờ Reveal.js dàn trang. Hồ sơ Edge đã dùng rồi thì hầu như lần nào cũng ra một trang. | `tests/deck.mjs` điều khiển Edge qua DevTools, chờ sự kiện `pdf-ready` rồi mới in: 25/25 lần đủ trang khi chạy 5 bản song song. |
+| Quarto dùng MathJax tải từ mạng, kể cả khi `embed-resources` và `self-contained-math`. | `html-math-method: mathml`. |
+| Quarto đặt `overflow: auto` cho khối kết quả R và Python, nên trên điện thoại nhãn trục trái của biểu đồ bị cắt. | `overflow: visible`; thêm kiểm tra "chữ bị khung cắt mất". |
+| Stata co chữ theo khổ hình: `xsize`, `ysize` không làm chữ to lên. | Dùng `scale(1.6)`. |
+| Typst cắt ảnh SVG theo chiều cao khung khi chỉ khai chiều rộng, nên trống trên bìa báo cáo bị cắt ngang (có từ 1.0.0). | Khai cả hai chiều trong `vcci-ring`. |
+| Khung 800 điểm ảnh trên máy tính bảng quá thấp: trống đồng chạm tiêu đề, biểu đồ tràn đáy. | Khung cao ít nhất 1500 điểm ảnh, rộng theo tỉ lệ màn hình. |
+
+**Kiểm thử** (Quarto 1.10, Word thật, R, Stata)
+- Chạy đầy đủ: 515 đạt, 11 trượt. Cả 11 thuộc lớp so ảnh (ảnh chuẩn tháng 10 vẽ bằng Poppler khác). Đối chứng: tài liệu có biểu đồ R và Python dựng từ bản 1.0.1 và bản 1.1.0 trùng nhau từng điểm ảnh; ba định dạng cũ chỉ đổi số phiên bản.
+- Sau khi thay hoa văn, chạy lại đầy đủ: 519 đạt, 11 trượt, vẫn là 11 mục so ảnh nói trên; trong báo cáo mẫu chỉ bìa trước và bìa sau đổi.
+- Sau khi sửa nhãn biểu đồ bị cắt trên điện thoại, chạy lại phần slide: 102/102 đạt.
+- Bài mẫu dựng bằng Quarto 1.9.38 cũng đạt trên ba màn hình.
+- Chưa thử: điện thoại và máy tính bảng thật (mới giả lập trong Edge); Firefox và Safari.

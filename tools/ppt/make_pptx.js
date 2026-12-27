@@ -111,7 +111,7 @@ blueMaster('L13', 'blue_section.jpg', [
   ph('title', 'title', L, 2.65, 6.2, 1.95, 'Tên chương', titleOpts({ fontSize: 44, color: C.white, valign: 'top' })),
   ph('subtitleEN', 'body', L, 4.8, 5.1, 0.9, 'Chapter title in English', { fontFace: F.serif, italic: true, fontSize: 18, color: C.mist, valign: 'top' })]);
 // the gold arc of part k of n: a PowerPoint arc whose two yellow handles set where it starts and ends
-const partArc = (s, k, n) => s.addShape('arc', { x: (1500 - 711) / 120, y: (1010 - 711) / 120, w: 1422 / 120, h: 1422 / 120, objectName: 'Cung vàng',
+const partArc = (s, k, n) => s.addShape('arc', { x: (1500 - 756.3) / 120, y: (1010 - 772) / 120, w: 1512.6 / 120, h: 1544 / 120, objectName: 'Cung vàng',
   angleRange: [188 + 83 * (k - 1) / n, 188 + 83 * k / n], line: { color: C.gold, width: 3.6 } });
 // 14 key figures
 const kW = (CW - 2 * 0.5) / 3;

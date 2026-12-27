@@ -48,8 +48,8 @@
   },
   "spacing": {"base_unit_px": 8, "scale": [8, 16, 24, 32, 48, 64, 96, 128], "radius": {"print": "4 px", "ui": "8 px"},
               "negative_space_min": "40%"},
-  "graphic_motifs": ["Drum-ring line art (concentric rings, ticks, dot band, 14-ray star)", "Radiance — 14-ray star",
-                     "C-arc pattern (the first C as a ring cut at +0.35R)", "Drum-dot field"],
+  "graphic_motifs": ["Drum of the logo in fine outline (original curves, never redrawn or mirrored)", "14-ray sun of the same drum",
+                     "C-arc pattern (the first C as a ring cut at +0.35R)", "Dot field (geometric, not a drum motif)"],
   "icons_interim": {"style": "linear, 24×24 grid, 1.6 px stroke, round caps & joins, no fills",
                     "colour": "VCCI Blue on light, Drum Gold on blue", "status": "to be replaced by the v1 icon set (step 2)"}
 }

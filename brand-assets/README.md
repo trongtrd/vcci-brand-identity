@@ -27,7 +27,7 @@ Mọi thông số (màu, tỉ lệ, kiểu chữ, quy tắc) ở dạng phần m
 | `01_Logo/_Construction-only` | Trống đồng tách riêng | Chỉ dùng khi dựng hình và thiết kế họa tiết; không dùng thay logo |
 | `02_Colour` | Bảng màu, thang sắc độ, màu trạng thái và màu biểu đồ, dạng JSON, CSS, ASE (Adobe, chia nhóm) và theme màu Office | Thiết kế, web, Word/PowerPoint |
 | `03_Fonts` | Lora, Be Vietnam Pro; JetBrains Mono cho mã nguồn (giấy phép SIL OFL 1.1, dùng thương mại miễn phí) | Cài vào máy |
-| `04_Graphics` | Họa tiết trống đồng nét khắc (`Drum-Engraving`, dùng cho bìa slide), vòng trống, sao 14 cánh, cung chữ C lặp lại, trường chấm | Bìa, sân khấu, nền trang |
+| `04_Graphics` | Trống đồng nét viền (`Drum_Line`) và mặt trời 14 cánh (`Sun-14`), lấy nguyên đường nét từ logo; cung chữ C lặp lại; trường chấm | Bìa, sân khấu, nền trang |
 | `05_Icons` | 48 icon giao diện và 24 hero icon (hình minh họa lớn) theo lĩnh vực hoạt động của VCCI; SVG và PNG; quy cách trong `ICON_SPEC.md` | Tài liệu, slide, web, sự kiện |
 | `06_Templates` | Template Word (giấy tiêu đề thư, báo cáo, thư mời) và PowerPoint 16:9 (18 layout); đã nhúng font; theme biểu đồ cho Python, R, Stata (`Charts/`); xem `06_Templates/README.md` | Soạn văn bản, trình chiếu, vẽ biểu đồ |
 | `07_Guidelines` | Hướng dẫn Nhận diện Thương hiệu VCCI v1.1 (PDF, 37 trang, tiếng Việt) | Tài liệu tra cứu cho người làm ấn phẩm |

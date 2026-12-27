@@ -2,7 +2,7 @@
 
 Bộ nhận diện thương hiệu cho **Liên đoàn Thương mại và Công nghiệp Việt Nam** (VCCI · Vietnam Chamber of Commerce and Industry). Bộ này gồm:
 - logo, màu sắc, kiểu chữ, họa tiết trống đồng và bộ icon;
-- template Word và PowerPoint; theme biểu đồ cho Python, R và Stata; mẫu Quarto cho báo cáo, working paper và tờ trình;
+- template Word và PowerPoint; theme biểu đồ cho Python, R và Stata; mẫu Quarto cho báo cáo, working paper, tờ trình và bài trình bày;
 - tài liệu hướng dẫn dài 37 trang.
 
 Repo có cả sản phẩm dùng ngay lẫn công cụ để tạo lại toàn bộ từ file logo gốc.
@@ -20,13 +20,13 @@ Mọi thứ cần để làm một ấn phẩm đều nằm trong [`brand-assets
 | [`01_Logo`](brand-assets/01_Logo) | Logo chính; logo kèm tên song ngữ, xếp ngang và xếp dọc; logo đặt trên ô nền sáng. Định dạng SVG, PNG, PDF và file gốc CorelDRAW |
 | [`02_Colour`](brand-assets/02_Colour) | Bảng màu, thang sắc độ, màu trạng thái và màu biểu đồ, cho Office, Adobe (ASE), CSS và JSON |
 | [`03_Fonts`](brand-assets/03_Fonts) | Lora, Be Vietnam Pro và JetBrains Mono (cho mã nguồn), giấy phép SIL OFL 1.1 |
-| [`04_Graphics`](brand-assets/04_Graphics) | Họa tiết vòng trống đồng, mặt trời 14 cánh, cung chữ C, trường chấm |
+| [`04_Graphics`](brand-assets/04_Graphics) | Trống đồng nét viền và mặt trời 14 cánh (lấy nguyên từ logo), cung chữ C, trường chấm |
 | [`05_Icons`](brand-assets/05_Icons) | 48 icon giao diện và 24 hero icon (hình minh họa lớn) theo lĩnh vực hoạt động của VCCI |
 | [`06_Templates`](brand-assets/06_Templates/README.md) | Template Word (thư, báo cáo, thư mời) và PowerPoint 16:9 (18 layout) |
 | [`07_Guidelines`](brand-assets/07_Guidelines) | **Hướng dẫn Nhận diện Thương hiệu VCCI** (PDF, tiếng Việt) |
 | [`brand-tokens.json`](brand-assets/brand-tokens.json) | Mọi thông số (màu, tỉ lệ logo, cỡ chữ, khoảng cách) ở dạng phần mềm đọc trực tiếp được |
 
-**Viết bằng Markdown hoặc Quarto?** Mẫu báo cáo, working paper và tờ trình (xuất PDF và Word) được phát hành ở một repo riêng, [trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto) (tên cũ: quarto-vcci). Cài bằng lệnh `quarto use template trongtrd/vcci-quarto`. Mã nguồn của mẫu nằm trong thư mục [`quarto-vcci/`](quarto-vcci/README.md) của repo này.
+**Viết bằng Markdown hoặc Quarto?** Mẫu báo cáo, working paper, tờ trình (xuất PDF và Word) và bài trình bày (HTML) được phát hành ở một repo riêng, [trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto) (tên cũ: quarto-vcci). Cài bằng lệnh `quarto use template trongtrd/vcci-quarto`. Mã nguồn của mẫu nằm trong thư mục [`quarto-vcci/`](quarto-vcci/README.md) của repo này.
 
 ### Năm quy tắc cần nhớ
 

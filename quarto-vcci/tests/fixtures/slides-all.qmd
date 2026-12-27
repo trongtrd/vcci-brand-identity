@@ -1,0 +1,163 @@
+---
+title: "Đánh giá chi phí tuân thủ thủ tục đầu tư kinh doanh tại các địa phương năm 2026"
+subtitle: "Tài liệu thử: đủ loại nội dung của slide"
+author:
+  - name: Nguyễn Thị Hạnh
+    affiliations:
+      - name: Ban Pháp chế, VCCI
+  - name: Trần Đức Long
+date: 2026-12-27
+footer: "Chân trang tiếng Việt: ổ, ữ, ậ"
+bibliography: references.bib
+format: vcci-slides-revealjs
+test:
+  formats: [vcci-slides-revealjs]
+  charts: [py, r, stata]
+  qr: https://github.com/trongtrd/vcci-quarto/blob/main/README.md
+  pages: [14, 14]
+  must-contain:
+    - "Phần 1 / 2"
+    - "Phần 2 / 2"
+    - "Nguyễn Thị Hạnh, Trần Đức Long"
+    - "Tiêu đề hai dòng"
+    - "Hộp gợi ý"
+    - "Hai cột"
+    - "Bảng 1"
+    - "Hình 1"
+    - "12.500"
+    - "print(tb)"
+    - "Trung bình có trọng số"
+    - "Tài liệu tham khảo"
+    - "Chân trang tiếng Việt"
+    - "14 / 14"
+---
+
+# Phần có tiêu đề khá dài để thử cỡ chữ và cách xuống dòng trên nền xanh
+
+Câu dẫn của phần thứ nhất.
+
+## Danh sách và chữ nhấn {label="Chữ"}
+
+- Ý thứ nhất có **chữ đậm** và *chữ nghiêng*.
+- Ý thứ hai có [liên kết](https://vcci.com.vn) và `ma_nguon`.
+    - Ý con thứ nhất
+    - Ý con thứ hai
+- Ý thứ ba.^[Chú thích cuối slide có dấu tiếng Việt.]
+
+1. Bước một
+2. Bước hai
+
+## Tiêu đề hai dòng: thời gian hoàn tất thủ tục đầu tư giảm nhưng số lần đi lại vẫn cao {label="Tiêu đề dài"}
+
+::: lead
+Đoạn dẫn nằm dưới gạch vàng, không đè lên tiêu đề.
+:::
+
+::: {.highlight title="Hộp nhấn mạnh có tiêu đề"}
+Nội dung của hộp.
+:::
+
+## Bốn thẻ số liệu
+
+::: figures
+64 ngày | hoàn tất thủ tục
+38% | đi lại từ ba lần
+12.500 | doanh nghiệp trả lời | tại 34 tỉnh, thành phố
+2,5 điểm | mức cải thiện
+:::
+
+## Hai cột
+
+:::: columns
+::: {.column width="50%"}
+### Cột trái
+
+> Trích dẫn ngắn của một doanh nghiệp tham gia khảo sát.
+:::
+::: {.column width="50%"}
+### Cột phải
+
+- Ý một
+- Ý hai
+:::
+::::
+
+## Hộp ghi chú
+
+::: callout-note
+Hộp ghi chú.
+:::
+
+::: callout-tip
+Hộp gợi ý.
+:::
+
+::: callout-warning
+Hộp cảnh báo.
+:::
+
+::: callout-important
+Hộp quan trọng.
+:::
+
+## Bảng có số liệu
+
+| Thủ tục | 2024 | 2025 |
+|:-----------------|-----:|-----:|
+| Chấp thuận đầu tư | 21 | 18 |
+| Giao đất | 32 | 30 |
+| Cấp phép xây dựng | 20 | 16 |
+
+: Số ngày trung bình theo thủ tục {#tbl-tt}
+
+::: source
+Nguồn: số liệu giả lập.
+:::
+
+# Phần hai
+
+## Biểu đồ matplotlib và Stata
+
+:::: columns
+::: {.column width="50%"}
+![Biểu đồ matplotlib](charts/py-bar.svg){#fig-py}
+:::
+::: {.column width="50%"}
+![](charts/stata-bar.svg){fig-alt="Biểu đồ Stata"}
+:::
+::::
+
+## Biểu đồ và nhiều đoạn chữ {.gold-used}
+
+::: chart-text
+![](charts/r-line.svg){fig-alt="Biểu đồ R"}
+
+Đoạn thứ nhất bên cạnh biểu đồ.
+
+Đoạn thứ hai nằm ngay dưới đoạn thứ nhất.
+:::
+
+## Mã nguồn và phương trình
+
+```python
+tb = d.groupby("tinh")["ngay"].mean()  # số ngày trung bình
+print(tb)
+```
+
+Trung bình có trọng số [@vcci2025pci]:
+
+$$\bar{x} = \frac{\sum_i w_i x_i}{\sum_i w_i}$$
+
+## Tài liệu tham khảo
+
+::: {#refs}
+:::
+
+## Kết luận {.closing}
+
+1. Thông điệp thứ nhất.
+2. Thông điệp thứ hai.
+
+::: {.contact qr="https://github.com/trongtrd/vcci-quarto/blob/main/README.md"}
+[github.com/trongtrd/vcci-quarto](https://github.com/trongtrd/vcci-quarto)
+:::

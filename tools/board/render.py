@@ -23,13 +23,39 @@ def edge(*args):
     return run_edge(list(args))
 
 
+STRIP = 2450      # CSS px per screenshot: in one 9,800 px picture at 2x Edge left the lower cards unpainted (December 2026)
+
+
 def screenshot(scale, out):
-    edge(f'--force-device-scale-factor={scale}', '--window-size=2400,9800', '--virtual-time-budget=6000', f'--screenshot={out}', URL(HTML))
-    im = Image.open(out).convert('RGB'); a = np.asarray(im).astype(int)
+    """The board as one picture, photographed in strips and joined."""
+    s = open(HTML, encoding='utf-8').read(); strips = []
+    tmp = os.path.join(ROOT, 'board', '_strip.html'); shot = build('board', '_strip.png')
+    try:
+        for top in range(0, 9800, STRIP):
+            css = f'<style>html{{height:{STRIP}px;overflow:hidden}}body{{position:absolute;left:0;top:-{top}px;width:100%}}</style>'
+            open(tmp, 'w', encoding='utf-8').write(s.replace('</head>', css + '</head>', 1))
+            edge(f'--force-device-scale-factor={scale}', f'--window-size=2400,{STRIP}', '--virtual-time-budget=6000', f'--screenshot={shot}', URL(tmp))
+            strips.append(Image.open(shot).convert('RGB').copy()); os.remove(shot)
+    finally:
+        os.remove(tmp)
+    im = Image.new('RGB', (2400 * scale, 9800 * scale), tuple(int(v) for v in BG))
+    for k, strip in enumerate(strips): im.paste(strip, (0, k * STRIP * scale))
+    a = np.asarray(im).astype(np.int16)
     rows = np.where((np.abs(a - BG).sum(2) > 12).any(1))[0]
     end = min(im.size[1], rows.max() + 1 + int(80 * scale))   # keep the 80 px bottom margin
     im = im.crop((0, 0, im.size[0], end)); im.save(out)
     return im, end / scale
+
+
+def check_painted(im, scale, rects):
+    """Every card must have been painted: it holds something other than the board background, and the last card ends 80 px above the edge."""
+    a = np.asarray(im).astype(np.int16); bad = []
+    for i, name, x, y, w, h in rects:
+        card = a[int(y * scale):int((y + h) * scale):4, int(x * scale):int((x + w) * scale):4]
+        if (y + h) * scale > len(a) or not (np.abs(card - BG).sum(2) > 60).any(): bad.append(name)
+    last = max(y + h for _, _, _, y, _, h in rects)
+    if abs(len(a) / scale - last - 80) > 3: bad.append(f'height {len(a) / scale:.0f} instead of {last + 80}')
+    return bad
 
 
 def measure():
@@ -68,4 +94,7 @@ if __name__ == '__main__':
     finally:
         os.remove(tmp)
     rects = measure()
+    bad = check_painted(im, 2, rects)
+    if bad: raise SystemExit('board picture incomplete: ' + ', '.join(bad))
+    if not check_painted(im.crop((0, 0, im.size[0], im.size[1] // 2)), 2, rects): raise SystemExit('self-test: a half-painted board was not caught')
     print('board', im.size, f'{round(h)} css px;', len(rects), 'cards measured')

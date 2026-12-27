@@ -1,0 +1,30 @@
+<script>
+/* VCCI slides: a tall canvas on phones and tablets held upright; footer and page number on every page of the PDF */
+(function () {
+  var root = document.documentElement, reveal = document.querySelector('.reveal');
+  var printing = /print-pdf|view=print/i.test(location.search);
+  function fit() {
+    var ratio = window.innerHeight / window.innerWidth, tall = ratio > 1.2;   // a tablet gets a wider canvas, so that it is as high as a phone's
+    root.classList.toggle('vcci-portrait', tall);
+    Reveal.configure({ width: tall ? Math.max(800, Math.round(1500 / ratio)) : 1600,
+      height: tall ? Math.min(1760, Math.max(1500, Math.round(800 * ratio))) : 900 });
+  }
+  function pages() {
+    var footer = reveal.querySelector('.footer:not(.footer-default)') || reveal.querySelector('.footer');
+    var all = document.querySelectorAll('.pdf-page');
+    all.forEach(function (page, i) {
+      var n = page.querySelector('.slide-number-pdf');
+      if (n) n.textContent = (i + 1) + ' / ' + all.length;
+      if (footer && footer.textContent.trim() && !page.querySelector('.vcci-cover')) {
+        var f = footer.cloneNode(true); f.classList.add('footer-pdf'); page.appendChild(f);
+      }
+      if (page.querySelector('.vcci-part')) page.classList.add('on-blue');
+      if (page.querySelector('.closing')) page.classList.add('on-panel');
+      if (page.querySelector('.vcci-cover') && n) n.remove();
+    });
+  }
+  if (printing) { Reveal.configure({ pdfPageHeightOffset: 0 }); document.querySelector('.pdf-page') ? pages() : Reveal.on('pdf-ready', pages); return; }
+  Reveal.isReady() ? fit() : Reveal.on('ready', fit);
+  window.addEventListener('resize', fit);
+})();
+</script>

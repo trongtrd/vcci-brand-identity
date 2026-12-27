@@ -1,0 +1,20 @@
+---
+title: "Slide sai khổ và mất font"
+format:
+  vcci-slides-revealjs:
+    width: 1400
+test:
+  formats: [vcci-slides-revealjs]
+  pages: [3, 3]
+  expect-fail: ["16:9 page", "page count 3-3", "projector: every slide can be examined", "projector: fonts come from the deck itself"]
+---
+
+## Một slide
+
+Font của bộ mẫu bị gỡ khỏi trang này.
+
+```{=html}
+<script>
+[...document.styleSheets].forEach(s => { for (let i = s.cssRules.length - 1; i >= 0; i--) if (s.cssRules[i] instanceof CSSFontFaceRule) s.deleteRule(i); });
+</script>
+```

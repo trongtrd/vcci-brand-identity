@@ -27,7 +27,7 @@
 #let vcci-svg(s, ..args) = image(bytes(s), format: "svg", ..args)
 #let vcci-logo(width: auto, height: auto, plate: false) = vcci-svg(if plate { VCCI-LOGO-PLATE } else { VCCI-LOGO }, width: width, height: height)
 #let vcci-lockup(width: auto) = vcci-svg(VCCI-LOCKUP, width: width)
-#let vcci-ring(size) = vcci-svg(VCCI-RING, width: size)
+#let vcci-ring(size) = vcci-svg(VCCI-RING, width: size, height: size)   // both sides: with one, Typst crops it to the height of its box
 
 // Hero icon by number (1–24 or "01"–"24"); variant "gold" for blue fields, "blue" for light pages
 #let vcci-hero(num, variant: "gold", size: 20mm) = {

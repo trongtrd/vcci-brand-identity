@@ -1,0 +1,9 @@
+<section id="$idprefix$title-slide" class="vcci-cover">
+  <svg class="drum-arc" viewBox="0 0 1600 900" aria-hidden="true"><path d="M751.1 902.6A756.3 772 0 0 1 1473.6 238.5"/></svg>
+  <div class="vcci-logo" role="img" aria-label="VCCI"></div>
+  <h1 class="title$if(title-size)$ $title-size$$endif$">$title$</h1>
+$if(subtitle)$
+  <p class="subtitle">$subtitle$</p>
+$endif$
+  <p class="meta">$for(author)$<span>$if(author.name)$$author.name$$else$$author$$endif$$sep$, </span>$endfor$$if(date)$$if(author)$ · $endif$<span>$date$</span>$endif$</p>
+</section>

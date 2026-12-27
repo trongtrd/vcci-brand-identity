@@ -12,6 +12,10 @@ Layers (docs/PLAN_QUARTO_VCCI.md, section 5); this file implements 1-4 (Word che
   6 install  the release repository (release.py) installs with `quarto use template` and `quarto add` into an empty folder,
              as a user would: every template and chart theme, the same extension at the released version, nothing that
              .quartoignore excludes; every template renders there. --install-from trongtrd/vcci-quarto@vX tests GitHub
+  7 slides   the deck (vcci-slides) needs no network and carries its fonts; its PDF, printed by Microsoft Edge, passes the checks of
+             layers 3 and 5 for a 16:9 page; slide_probe.js goes through every slide and step on a projector (1600 x 900) and on
+             an upright phone (390 x 844) and tablet (768 x 1024): no text off the slide or under the source line, readable size, the gold arc on the
+             right part, each code step with its own chart; the QR code reads as its address
   8 charts   the sample charts (tests/charts) are drawn with the matplotlib, ggplot2 and Stata themes; every SVG uses only
              VCCI colours, no transparency, text in the brand fonts, the Vietnamese title, decimal commas, no vertical grid,
              Drum Gold for one value at most, series in brand order; the charts fixture then puts them through layers 2-5
@@ -31,15 +35,17 @@ QV = os.path.dirname(HERE)
 ROOT = os.path.dirname(QV)
 OUT = os.path.join(HERE, 'out')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from env import PDFTOPPM
+from env import EDGE, PDFTOPPM
 POPPLER = os.path.dirname(PDFTOPPM) if os.path.isabs(PDFTOPPM) else ''
 tool = lambda name: os.path.join(POPPLER, name) if POPPLER else name
 
 MM = 72 / 25.4
 SIDE_MARGIN_MM = 22          # body text must stay inside the side margins (vcci-base default)
 SAFE_EDGE_MM = 8             # nothing (header, footer, cover text) within 8 mm of the paper edge
+PAPER = {'name': 'A4 paper', 'size': (595.28, 841.89), 'side': SIDE_MARGIN_MM, 'edge': SAFE_EDGE_MM}
+SLIDE = {'name': '16:9 page', 'size': (1200, 675), 'side': 18, 'edge': 6}   # 1600 x 900 px; the closing panel's text sits at 24 mm
 # FontAwesome: Quarto's callout icons. NewCMMath: Typst's maths font (the brand fonts have no OpenType MATH table)
-FONT_OK = re.compile(r'^(Lora|LoraItalic|BeVietnamPro|JetBrainsMono|FontAwesome|NewCMMath)')   # JetBrains Mono: code
+FONT_OK = re.compile(r'^(Lora|LoraItalic|BeVietnamPro|JetBrainsMono|FontAwesome|NewCMMath|CambriaMath)')   # JetBrains Mono: code. CambriaMath: equations on slides
 ANSI = re.compile(r'\x1b\[[0-9;]*m')   # Quarto colours its warnings
 WARN = re.compile(r'^(WARN|WARNING|ERROR)\b|(^|\.\.\.)(warning|error): ')
 
@@ -57,6 +63,9 @@ TEMPLATE_SPECS = {
                'must-contain': ['Năm 2025 đạt điểm cao nhất trong sáu năm', 'Doanh nghiệp nhỏ đánh giá tích cực hơn',
                                 'scale_fill_vcci_div()'],
                'must-contain-pdf': ['67,4', 'Hà Nội', 'Đà Nẵng', 'Nguồn: VCCI, Khảo sát PCI']},
+    'slides': {'formats': ['vcci-slides-revealjs'], 'pages': [8, 8], 'needs-r': True, 'qr': 'https://vcci.com.vn',
+               'must-contain': ['Phần 1 / 2', 'Phần 2 / 2', 'Kết quả khảo sát', '12.500', 'Số ngày', 'Kế hoạch hành động', '8 / 8',
+                                'Bài mẫu · mọi số liệu là giả lập']},
 }
 
 # ---------------------------------------------------------------- layer 8: chart themes
@@ -277,6 +286,9 @@ def norm(s):
     # case-insensitive: labels are set in capitals by their style ("TÓM TẮT"), the words are the same
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', s)).strip().casefold()
 
+OUTPUTS = {'vcci-slides': ('revealjs',)}   # the other formats: PDF (typst) and Word
+EXT = {'typst': 'pdf', 'docx': 'docx', 'revealjs': 'html'}
+
 # ---------------------------------------------------------------- layer 1
 def layer1():
     r = run([sys.executable, os.path.join(QV, 'build.py'), '--check'])
@@ -284,13 +296,15 @@ def layer1():
     for y in glob.glob(os.path.join(QV, '_extensions', 'vcci', '*', '_extension.yml')):
         try:
             d = yaml.safe_load(open(y, encoding='utf-8'))
-            ok = bool(d['contributes']['formats'].get('typst')) and bool(d['contributes']['formats'].get('docx'))
-            record('static', None, f'{os.path.basename(os.path.dirname(y))}/_extension.yml has typst and docx formats', ok)
+            name = os.path.basename(os.path.dirname(y))
+            need = OUTPUTS.get(name, ('typst', 'docx'))
+            ok = all(d['contributes']['formats'].get(f) for f in need)
+            record('static', None, f'{name}/_extension.yml has the format{"s" if len(need) > 1 else ""} {" and ".join(need)}', ok)
         except Exception as e:
             record('static', None, f'{y} parses', False, str(e))
 
 # ---------------------------------------------------------------- layer 2-4 per fixture
-def pdf_checks(fx, fmt, pdf, spec, outdir):
+def pdf_checks(fx, fmt, pdf, spec, outdir, page=PAPER):
     fonts = run([tool('pdffonts'), pdf]).stdout.splitlines()[2:]
     names = [l.split()[0].split('+')[-1] for l in fonts if l.strip()]
     bad = [n for n in names if not FONT_OK.match(n)]
@@ -300,7 +314,7 @@ def pdf_checks(fx, fmt, pdf, spec, outdir):
     info = run([tool('pdfinfo'), pdf]).stdout
     size = re.search(r'Page size:\s+([\d.]+) x ([\d.]+)', info)
     pages = int(re.search(r'Pages:\s+(\d+)', info).group(1))
-    record(fx, fmt, 'A4 paper', bool(size) and abs(float(size.group(1)) - 595.28) < 1 and abs(float(size.group(2)) - 841.89) < 1,
+    record(fx, fmt, page['name'], bool(size) and abs(float(size.group(1)) - page['size'][0]) < 1 and abs(float(size.group(2)) - page['size'][1]) < 1,
            size.group(0) if size else 'no size')
     lo, hi = spec.get('pages', [1, 999])
     record(fx, fmt, f'page count {lo}-{hi}', lo <= pages <= hi, f'{pages} pages')
@@ -322,15 +336,17 @@ def pdf_checks(fx, fmt, pdf, spec, outdir):
     record(fx, fmt, 'no broken characters (U+FFFD)', '\ufffd' not in visible)
     record(fx, fmt, 'required Vietnamese text present and visible', not missing, ' | '.join(missing))
     edge, side, overlap = [], [], []
+    safe, margin = page['edge'] * MM, page['side'] * MM
     for pno, (w, h, words) in enumerate(pages_words, 1):
         for x0, y0, x1, y1, word in words:
-            if x0 < SAFE_EDGE_MM * MM or y0 < SAFE_EDGE_MM * MM or x1 > w - SAFE_EDGE_MM * MM or y1 > h - SAFE_EDGE_MM * MM:
+            if x0 < safe or y0 < safe or x1 > w - safe or y1 > h - safe:
                 edge.append(f'p{pno} "{word}"')
-            if x0 < SIDE_MARGIN_MM * MM - 1 or x1 > w - SIDE_MARGIN_MM * MM + 1:
+            if x0 < margin - 1 or x1 > w - margin + 1:
                 side.append(f'p{pno} "{word}" x={x0:.0f}-{x1:.0f}')
         # colliding words: two boxes sharing more than 30% of the smaller one. The status mark ("BẢN THẢO") is
         # deliberately behind the text and is set very large, so words taller than 30 pt are left out.
-        body = [b for b in words if b[3] - b[1] < 30]
+        # A bar over a letter in an equation is a word of its own ("‾").
+        body = [b for b in words if b[3] - b[1] < 30 and b[4] != '‾']
         for a in range(len(body)):
             ax0, ay0, ax1, ay1, at = body[a]
             for b in range(a + 1, len(body)):
@@ -340,8 +356,8 @@ def pdf_checks(fx, fmt, pdf, spec, outdir):
                     small = min((ax1 - ax0) * (ay1 - ay0), (bx1 - bx0) * (by1 - by0))
                     if small > 0 and ix * iy > 0.3 * small:
                         overlap.append(f'p{pno} "{at}"/"{bt}"')
-    record(fx, fmt, f'no text within {SAFE_EDGE_MM} mm of the paper edge', not edge, ', '.join(edge[:5]))
-    record(fx, fmt, f'no text outside the {SIDE_MARGIN_MM} mm side margins', not side, ', '.join(side[:5]))
+    record(fx, fmt, f'no text within {page["edge"]} mm of the paper edge', not edge, ', '.join(edge[:5]))
+    record(fx, fmt, f'no text outside the {page["side"]} mm side margins', not side, ', '.join(side[:5]))
     record(fx, fmt, 'no overlapping text', not overlap, ', '.join(overlap[:5]))
     run([PDFTOPPM, '-png', '-r', '50', pdf, os.path.join(outdir, 'page')])
 
@@ -433,6 +449,77 @@ def word_checks(fx, fmt, docx, spec, outdir):
     record(fx, fmt, 'Word PDF shows the required text', not missing, ' | '.join(missing))
     run([PDFTOPPM, '-png', '-r', '50', pdf, os.path.join(outdir, 'word-page')])
 
+# ---------------------------------------------------------------- layer 7: slides
+def read_qr(page):
+    """The text of the QR code vcci-slides.lua drew (versions 1-6, level M), read back from its modules; None if it is damaged."""
+    m = re.search(r'<svg class="qr"[^>]*view[Bb]ox="0 0 (\d+) \d+"[^>]*>.*?<path fill="#0B1A4F" d="([^"]*)"', page, re.S)
+    if not m: return None
+    n = int(m.group(1)) - 8
+    dark = {(int(y) - 4, int(x) - 4) for x, y in re.findall(r'M(\d+) (\d+)h1', m.group(2))}
+    version = (n - 17) // 4
+    size, ecc, blocks = {1: (16, 10, 1), 2: (28, 16, 1), 3: (44, 26, 1), 4: (32, 18, 2), 5: (43, 24, 2), 6: (27, 16, 4)}[version]
+    bit = lambda r, c: int((r, c) in dark)
+    fmt = int(''.join(str(bit(8, c)) for c in (0, 1, 2, 3, 4, 5, 7, 8)) + ''.join(str(bit(r, 8)) for r in (7, 5, 4, 3, 2, 1, 0)), 2) ^ 0x5412
+    level, mask = fmt >> 13, fmt >> 10 & 7
+    if level != 0: return None   # M
+    flip = [lambda i, j: (i + j) % 2, lambda i, j: i % 2, lambda i, j: j % 3, lambda i, j: (i + j) % 3, lambda i, j: (i // 2 + j // 3) % 2,
+            lambda i, j: i * j % 2 + i * j % 3, lambda i, j: (i * j % 2 + i * j % 3) % 2, lambda i, j: ((i + j) % 2 + i * j % 3) % 2][mask]
+    mid = 4 * version + 10
+    def fixed(r, c):
+        return (r < 9 and c < 9) or (r < 9 and c >= n - 8) or (r >= n - 8 and c < 9) or r == 6 or c == 6 \
+            or (version > 1 and abs(r - mid) <= 2 and abs(c - mid) <= 2)
+    bits, up = [], True
+    for col in [c for c in range(n - 1, 6, -2)] + [5, 3, 1]:
+        for r in (range(n - 1, -1, -1) if up else range(n)):
+            bits += [bit(r, c) ^ (flip(r, c) == 0) for c in (col, col - 1) if not fixed(r, c)]
+        up = not up
+    code = [int(''.join(map(str, bits[i:i + 8])), 2) for i in range(0, (size + ecc) * blocks * 8, 8)]
+    exp, x = [], 1
+    for _ in range(255): exp.append(x); x = x << 1 ^ (0x11D if x > 127 else 0)
+    data = []
+    for b in range(blocks):
+        word = code[b:size * blocks:blocks] + code[size * blocks + b::blocks]
+        for i in range(ecc):   # every syndrome of an undamaged block is zero
+            s_ = 0
+            for v in word: s_ = (exp[(exp.index(s_) + i) % 255] if s_ else 0) ^ v
+            if s_: return None
+        data += word[:size]
+    stream = ''.join(f'{v:08b}' for v in data)
+    length = int(stream[4:12], 2)
+    return bytes(int(stream[12 + 8 * i:20 + 8 * i], 2) for i in range(length)).decode('utf-8') if stream[:4] == '0100' else None
+
+def slide_checks(fx, fmt, deck, spec, outdir):
+    text = open(deck, encoding='utf-8').read()
+    code = re.sub(r'data:[a-z/+-]+;base64,[A-Za-z0-9+/=]+', '', text)
+    remote = re.findall(r'<(?:script|link|img|iframe|video|source)\b[^>]*?(?:src|href)="((?:https?:)?//[^"]+)"', code) \
+        + re.findall(r'url\(["\']?(https?://[^)"\']+)', code) + re.findall(r'"(https?://[^"]*(?:MathJax|mathjax|katex)[^"]*\.js)"', code)
+    record(fx, fmt, 'the deck is one file and needs no network', not remote, ', '.join(sorted(set(remote))[:3]))
+    if spec.get('qr'):
+        got = read_qr(text)
+        record(fx, fmt, 'the QR code reads as its address', got == spec['qr'], str(got))
+    if not (os.path.isabs(EDGE) or shutil.which(EDGE)) or not shutil.which('node'):
+        print(f'  [SKIP] {fmt} · PDF and screen checks need Microsoft Edge and Node.js')
+        return
+    pdf = os.path.join(outdir, f'{fx}.pdf')
+    if os.path.exists(pdf): os.remove(pdf)
+    r = subprocess.run(['node', os.path.join(HERE, 'deck.mjs'), EDGE, deck, pdf], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    seen = json.loads(r.stdout) if r.stdout.startswith('{') else {'error': r.stderr.strip()[-300:]}
+    record(fx, fmt, 'opens in Edge and prints to PDF', 'error' not in seen and os.path.exists(pdf), seen.get('error', ''))
+    if not os.path.exists(pdf): return
+    pdf_checks(fx, fmt, pdf, spec, outdir, SLIDE)
+    for label, w in (('projector', 1600), ('phone', 390), ('tablet', 768)):
+        r = seen.get(label)
+        record(fx, fmt, f'{label}: every slide can be examined', bool(r) and r['slides'] >= spec.get('pages', [1])[0] and r['width'] == w,
+               'no report' if not r else f'{r["slides"]} slides, {r["width"]} px')
+        if not r: continue
+        for key, check in (('outside', 'no text off the slide'), ('clipped', 'no text cut off by its box'), ('covered', 'nothing runs into the source line or the footer'),
+                           ('fonts', 'all text in the brand fonts'), ('small', 'text at least 10 px high'), ('arcs', 'the gold arc marks the current part'),
+                           ('steps', 'each code step shows its own chart'), ('footer', 'no footer on the cover')):
+            if key == 'small' and label == 'projector': continue
+            record(fx, fmt, f'{label}: {check}', not r[key], ', '.join(r[key][:4]))
+        record(fx, fmt, f'{label}: fonts come from the deck itself', {'Lora', 'Be Vietnam Pro'} <= set(r['loaded']), ', '.join(r['loaded']))
+    if not QUIET[0]: visual_checks(fx, fmt, outdir)
+
 BRAND_FONTS = []   # (name, TTFont) of every font in brand-assets/03_Fonts, loaded once
 
 def embedded_font_name(doc, xref):
@@ -515,7 +602,7 @@ def test_fixture(path, spec=None):
             r = run(['quarto', 'render', os.path.basename(path), '--to', fmt], cwd=tmp, env=env)
             log = ANSI.sub('', r.stdout + r.stderr)
             open(os.path.join(outdir, f'{fmt}.log'), 'w', encoding='utf-8').write(log)
-            ext = 'pdf' if fmt.endswith('typst') else 'docx'
+            ext = EXT[fmt.rsplit('-', 1)[1]]
             out = os.path.join(tmp, f'{fx}.{ext}')
             ok = r.returncode == 0 and os.path.exists(out)
             record(fx, fmt, 'renders', ok, log.strip().splitlines()[-1] if log.strip() else f'rc {r.returncode}')
@@ -528,6 +615,8 @@ def test_fixture(path, spec=None):
             if ext == 'pdf':
                 pdf_checks(fx, fmt, os.path.join(fdir, f'{fx}.pdf'), spec, fdir)
                 if not QUIET[0]: visual_checks(fx, fmt, fdir)
+            elif ext == 'html':
+                slide_checks(fx, fmt, os.path.join(fdir, f'{fx}.html'), spec, fdir)
             else:
                 name = fmt.rsplit('-', 1)[0]
                 docx_checks(fx, fmt, os.path.join(fdir, f'{fx}.docx'), spec, os.path.join(QV, '_extensions', 'vcci', name))
@@ -538,7 +627,7 @@ sys.path.insert(0, QV)
 import build, release
 
 # what `quarto use template` must leave in a folder named vcci-test: the report template takes the folder's name
-USER_FILES = {'vcci-test.qmd': 'report', 'wp.qmd': 'wp', 'memo.qmd': 'memo', 'charts.qmd': 'charts', 'references.bib': None}
+USER_FILES = {'vcci-test.qmd': 'report', 'wp.qmd': 'wp', 'memo.qmd': 'memo', 'charts.qmd': 'charts', 'slides.qmd': 'slides', 'references.bib': None}
 NOT_COPIED = ['README.md', 'LICENSE.md', 'CHANGELOG.md', 'CITATION.cff', 'examples', 'template.qmd']   # .quartoignore
 
 def installed_formats(folder):
@@ -585,7 +674,7 @@ def install_test(source, label='install', render=True):
             for fmt in spec['formats']:
                 env = dict(os.environ, TYPST_IGNORE_SYSTEM_FONTS='true')
                 r = run(['quarto', 'render', f, '--to', fmt], cwd=d, env=env)
-                out = os.path.join(d, f[:-4] + ('.pdf' if fmt.endswith('typst') else '.docx'))
+                out = os.path.join(d, f[:-4] + '.' + EXT[fmt.rsplit('-', 1)[1]])
                 warns = [l.strip() for l in ANSI.sub('', r.stdout + r.stderr).splitlines() if WARN.search(l)]
                 record(label, fmt, f'{f} renders after installation, without warnings',
                        r.returncode == 0 and os.path.exists(out) and not warns, ' | '.join(warns[:2]) or ANSI.sub('', r.stderr)[-200:])

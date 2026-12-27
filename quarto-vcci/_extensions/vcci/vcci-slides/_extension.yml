@@ -1,0 +1,52 @@
+title: VCCI Slides
+author: Liên đoàn Thương mại và Công nghiệp Việt Nam (VCCI)
+version: 1.1.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    common:
+      lang: vi
+      date-format: "D [tháng] M [năm] YYYY"
+      language:
+        vi:
+          section-title-footnotes: "Chú thích"
+          section-title-references: "Tài liệu tham khảo"
+          callout-note-title: "Ghi chú"
+          callout-tip-title: "Gợi ý"
+          callout-important-title: "Quan trọng"
+          callout-warning-title: "Cảnh báo"
+          callout-caution-title: "Thận trọng"
+          crossref-fig-title: "Hình"
+          crossref-tbl-title: "Bảng"
+          crossref-eq-prefix: "Phương trình"
+      knitr:
+        opts_chunk:
+          echo: false
+          warning: false
+          message: false
+      execute:
+        echo: false
+        warning: false
+    revealjs:
+      theme: [default, vcci-slides.scss]
+      css: assets.css
+      template-partials: [title-slide.html]
+      include-after-body: vcci-slides.html
+      filters: [vcci-slides.lua]
+      csl: apa.csl
+      highlight-style: vcci.theme
+      embed-resources: true     # one HTML file, works without a network
+      html-math-method: mathml   # equations need no network either
+      width: 1600
+      height: 900
+      margin: 0
+      center: false
+      controls: false
+      slide-number: c/t
+      auto-stretch: false
+      transition: none
+      code-line-numbers: false
+      fig-format: svg
+      fig-align: left
+      fig-width: 10.4           # the wide column of chart-text: 1 inch = 100 px on the slide
+      fig-height: 5.5

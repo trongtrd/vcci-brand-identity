@@ -1,0 +1,125 @@
+---
+title: "Thủ tục đầu tư nhanh hơn, nhưng chưa đều"
+subtitle: "Bài trình bày mẫu bằng Quarto"
+author: "Ban Pháp chế, VCCI"
+date: 2026-12-27
+footer: "Bài mẫu · mọi số liệu là giả lập"
+format: vcci-slides-revealjs
+---
+
+```{r}
+#| label: setup
+library(ggplot2)
+source("theme_vcci.R", encoding = "UTF-8")   # chép theme_vcci.R (thư mục charts/ của quarto-vcci) cạnh file này
+vcci_setup()   # font, màu, dấu phẩy thập phân, cỡ chữ cho slide; bài tiếng Anh: vcci_setup("en")
+d <- data.frame(nam = factor(2021:2025), ngay = c(81, 78, 76, 73, 64))
+```
+
+# Bức tranh chung
+
+Doanh nghiệp mất bao lâu để hoàn tất thủ tục đầu tư?
+
+## Thời gian giảm, số lần đi lại vẫn cao {label="Kết quả khảo sát"}
+
+::: figures
+64 ngày | thời gian trung bình hoàn tất thủ tục đầu tư | Năm trước: 73 ngày
+38% | doanh nghiệp phải đi lại từ ba lần trở lên | Năm trước: 41%
+12.500 | doanh nghiệp trả lời khảo sát | tại 34 tỉnh, thành phố
+:::
+
+::: highlight
+**Hàm ý:** rút ngắn thời hạn là chưa đủ, cần giảm cả số lần đi lại.
+:::
+
+::: source
+Nguồn: số liệu giả lập để minh họa.
+:::
+
+## Năm 2025 giảm mạnh nhất trong năm năm {label="Xu hướng" .gold-used}
+
+:::: chart-text
+```{r}
+#| fig-alt: "Biểu đồ cột: số ngày hoàn tất thủ tục giảm từ 81 năm 2021 xuống 64 năm 2025"
+ggplot(d, aes(nam, ngay, fill = vcci_highlight(nam == 2025))) +
+  geom_col(width = 0.62) + scale_fill_identity() +
+  geom_text(aes(label = ngay), vjust = -0.6) +
+  scale_y_continuous(limits = c(0, 90), expand = c(0, 0)) +
+  labs(x = NULL, y = "Số ngày")
+```
+
+::: lead
+Giảm 9 ngày so với năm 2024, gấp ba lần mức giảm của năm trước đó.
+:::
+::::
+
+::: source
+Nguồn: số liệu giả lập để minh họa.
+:::
+
+## Biểu đồ dựng dần theo từng dòng mã {label="Dành cho bài kỹ thuật" .gold-used}
+
+:::: code-steps
+```{.r code-line-numbers="1-2|3|4|5-7"}
+ggplot(d, aes(nam, ngay,
+    fill = vcci_highlight(nam == 2025))) +
+  geom_col(width = 0.62) +
+  scale_fill_identity() +
+  geom_text(aes(label = ngay),
+    vjust = -0.6) +
+  labs(x = NULL, y = "Số ngày")
+```
+
+```{r}
+#| fig-width: 6.4
+#| fig-alt: "Bước 1: khung biểu đồ trống"
+p <- ggplot(d, aes(nam, ngay, fill = vcci_highlight(nam == 2025))) +
+  scale_y_continuous(limits = c(0, 90), expand = c(0, 0))
+p
+```
+
+```{r}
+#| fig-width: 6.4
+#| fig-alt: "Bước 2: thêm cột, màu mặc định"
+p + geom_col(width = 0.62) + guides(fill = "none")
+```
+
+```{r}
+#| fig-width: 6.4
+#| fig-alt: "Bước 3: màu VCCI, cột 2025 màu vàng"
+p <- p + geom_col(width = 0.62) + scale_fill_identity()
+p
+```
+
+```{r}
+#| fig-width: 6.4
+#| fig-alt: "Bước 4: thêm nhãn số và tên trục"
+p + geom_text(aes(label = ngay), vjust = -0.6) + labs(x = NULL, y = "Số ngày")
+```
+::::
+
+# Việc cần làm trước
+
+Rút ngắn thời hạn là chưa đủ: làm sao để doanh nghiệp bớt phải đi lại?
+
+## Kế hoạch hành động {label="Khuyến nghị"}
+
+| Việc cần làm | Đầu mối | Thời hạn |
+|:-----------------------------|:--------------------|:--------|
+| Liên thông dữ liệu đất đai và đầu tư | Sở Tài chính | Quý I |
+| Công khai thời hạn xử lý từng bước | Trung tâm Phục vụ hành chính công | Quý II |
+| Khảo sát lại số lần đi lại | Hiệp hội doanh nghiệp tỉnh | Quý III |
+
+::: source
+Nội dung giả lập để minh họa.
+:::
+
+## Ba điều cần nhớ {.closing}
+
+1. Thời gian hoàn tất thủ tục còn **64 ngày**, giảm 9 ngày trong một năm.
+2. Hơn **một phần ba** doanh nghiệp vẫn phải đi lại từ ba lần trở lên.
+3. Liên thông dữ liệu giữa các sở là việc nên làm trước.
+
+::: {.contact qr="https://vcci.com.vn"}
+Liên đoàn Thương mại và Công nghiệp Việt Nam\
+[vcci.com.vn](https://vcci.com.vn)
+:::

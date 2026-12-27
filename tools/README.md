@@ -20,6 +20,10 @@ python tools/build.py assets guide   # một số bước
 
 `assets/colour_system.py` tính thang sắc độ (trong không gian OKLCH, theo độ sáng tương đối WCAG), màu trạng thái và màu biểu đồ, rồi kiểm tra mọi cặp màu theo quy tắc trừ cấp độ. Chạy riêng để xem bảng và kết quả kiểm tra: `python tools/assets/colour_system.py`. `python tools/assets/build_assets.py colours` chỉ tạo lại `02_Colour` (không cần Edge) và báo lỗi nếu `brand-tokens.json` (sửa tay) lệch với giá trị tính ra.
 
+## Hoa văn trống đồng
+
+Hoa văn trống trong mọi sản phẩm lấy nguyên đường nét từ trống trong logo gốc (`drum()` trong `assets/build_assets.py`): chỉ đổi màu, cỡ và cách cắt; không vẽ thêm, không bớt, không lật gương. `python tools/assets/build_assets.py graphics` chỉ tạo lại `04_Graphics`. Sau khi sửa họa tiết, chạy `python tools/assets/check_motifs.py` để đối chiếu từng đường nét với logo.
+
 ## Chương trình bên ngoài
 
 `tools/env.py` tự tìm Microsoft Edge và `pdftoppm`. Nếu cần chỉ định khác, đặt biến môi trường `VCCI_EDGE` và `VCCI_PDFTOPPM`.

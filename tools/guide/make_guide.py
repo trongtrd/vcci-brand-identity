@@ -35,7 +35,7 @@ def hero_svg_inner(num, slug, variant='Blue-Gold'):
     inner = re.search(r'<svg[^>]*>(.*)</svg>', s, re.S).group(1)
     return attrs, inner
 
-def drum(c, g, w, op, gop): return f'<svg viewBox="-300 -300 600 600" class="ring">{BA.drum(c, g, w, op, gop)}</svg>'
+def drum(c, w, op): return f'<svg viewBox="-300 -300 600 600" class="ring">{BA.drum(c, w, op)}</svg>'
 
 # ---------------------------------------------------------------- CSS
 CSS = f"""
@@ -123,7 +123,7 @@ def page(sec, body, cls=''): return f'<section class="page {cls}">{chrome(sec)}<
 START = {}
 def opener(sec, title, intro, body):
     START[sec] = len(P) + 1
-    panel = (f'<div class="panel">{drum("#fff", BA.GOLD, .7, .16, .5)}<div class="plabel">Phần {sec:02d}</div>'
+    panel = (f'<div class="panel">{drum("#fff", .6, .26)}<div class="plabel">Phần {sec:02d}</div>'
              f'<div class="num">{sec:02d}</div><div class="ttl">{title}</div><div class="intro">{intro}</div></div>')
     return f'<section class="page opener">{panel}{chrome(sec)}<div class="m">{body}</div>{FOOT}</section>'
 
@@ -136,7 +136,7 @@ P = []
 # ================================================================ 01 COVER
 P.append(f'''<section class="page" style="background:var(--paper)">
  <div style="position:absolute;right:0;top:0;bottom:0;width:118mm;background:linear-gradient(160deg,#2B4FA0,#1E3D86);overflow:hidden">
-   <svg viewBox="-300 -300 600 600" style="position:absolute;width:230mm;height:230mm;left:-20mm;top:-10mm">{BA.drum('#fff', BA.GOLD, .55, .16, .6)}</svg>
+   <svg viewBox="-300 -300 600 600" style="position:absolute;width:230mm;height:230mm;left:-20mm;top:-10mm">{BA.drum('#fff', .5, .26)}</svg>
    <div style="position:absolute;left:14mm;bottom:14mm;font:600 6.6pt BVP;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.65)">Phiên bản 1.1 &nbsp;·&nbsp; Tháng 10 / 2026</div>
  </div>
  <img src="{LOGO}" style="position:absolute;left:20mm;top:22mm;width:92mm">
@@ -151,7 +151,7 @@ P.append(f'''<section class="page" style="background:var(--paper)">
 # ================================================================ 02 CONTENTS + HOW TO USE
 toc = [(1, 'Thương hiệu', 'Định vị, tính cách, giọng điệu'), (2, 'Logo', 'Cấu trúc, dựng hình, phiên bản, quy tắc'),
        (3, 'Màu sắc', 'Bảng màu, thang sắc độ, màu trạng thái'), (4, 'Kiểu chữ', 'Hai họ chữ và thang chữ'),
-       (5, 'Họa tiết', 'Họa tiết phát triển từ trống đồng'), (6, 'Icon và minh họa', 'Hai cấp icon, nguyên tắc minh họa'),
+       (5, 'Họa tiết', 'Họa tiết lấy từ trống đồng trong logo'), (6, 'Icon và minh họa', 'Hai cấp icon, nguyên tắc minh họa'),
        (7, 'Bố cục', 'Lưới, khoảng cách, quy tắc nhất quán'), (8, 'Dữ liệu và biểu đồ', 'Màu biểu đồ, chọn biểu đồ, trình bày'),
        (9, 'Ứng dụng', 'Template, ấn phẩm, sự kiện, danh mục file')]
 rows = ''.join(f'''<div style="display:grid;grid-template-columns:14mm 1fr 10mm;align-items:baseline;padding:2.1mm 0;border-top:.25mm solid var(--hair)">
@@ -416,28 +416,29 @@ P.append(page(4, f'''<div class="grid" style="grid-template-columns:1fr 74mm;gap
   <li>Chữ vàng chỉ đặt trên nền xanh. Trên nền sáng, nhấn bằng Bronze Ink hoặc chữ nghiêng Lora.</li></ul></div></div>'''))
 
 # ================================================================ 07 MOTIFS
-gtiles = [('VCCI_Drum-Ring_Line_Gold-on-Blue.svg', 'Vòng trống đồng', 'Bìa, phông sân khấu, nền khối xanh. Dùng cỡ lớn, cắt ra ngoài mép.', 'var(--blue)'),
-          ('VCCI_Radiance-14_Blue.svg', 'Mặt trời 14 cánh', 'Biểu tượng mở đầu chương, điểm nhấn trên bìa sự kiện.', 'var(--gold)'),
+gtiles = [('VCCI_Drum_Line_White.svg', 'Trống đồng nét viền', 'Lấy nguyên đường nét từ trống trong logo. Dùng cho bìa, phông sân khấu, nền khối xanh; cỡ lớn, cắt ra ngoài mép.', 'var(--blue)'),
+          ('VCCI_Sun-14_Line_Blue.svg', 'Mặt trời 14 cánh', 'Phần giữa của trống trong logo: mặt trời và hoa văn xen giữa các cánh.', 'var(--gold)'),
           ('VCCI_C-Arc_Pattern_Tile.svg', 'Cung chữ C lặp lại', 'Dải trang trí, mặt sau danh thiếp, bao bì.', 'var(--ivory)'),
-          ('VCCI_Drum-Dot_Field.svg', 'Trường chấm', 'Nền nhẹ cho slide, dải chân trang, ảnh bìa mạng xã hội.', '#fff')]
+          ('VCCI_Dot_Field.svg', 'Trường chấm', 'Họa tiết hình học, không phải hoa văn trống đồng. Nền nhẹ cho slide, dải chân trang, ảnh bìa mạng xã hội.', '#fff')]
 gcards = ''.join(f'''<div><div class="card" style="height:62mm;background:{bg};box-shadow:inset 0 0 0 .25mm var(--hair)"><img src="{U('brand-assets', '04_Graphics', f)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
  <div style="font:500 11pt Lora;color:var(--blue);margin-top:3mm">{n}</div><p class="small">{d}</p></div>''' for f, n, d, bg in gtiles)
-P.append(opener(5, 'Họa tiết', 'Mọi họa tiết đều bắt nguồn từ trống đồng và hình chữ C trong logo. Nhờ họa tiết, người xem vẫn nhận ra VCCI ngay cả khi trang không có logo.',
+P.append(opener(5, 'Họa tiết', 'Họa tiết trống đồng, mặt trời và cung chữ C đều lấy từ logo; trường chấm là họa tiết hình học đi kèm. Nhờ họa tiết, người xem vẫn nhận ra VCCI ngay cả khi trang không có logo.',
   f'<div class="grid" style="grid-template-columns:1fr 1fr;gap:6mm 7mm">{gcards}</div>'.replace('height:62mm', 'height:50mm')))
 
 P.append(page(5, f'''<h2>Dùng họa tiết <em>đúng cách</em></h2>
  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:7mm">
-  <div><div class="card" style="height:74mm;background:linear-gradient(160deg,#2B4FA0,#1E3D86)"><svg viewBox="-300 -300 600 600" style="position:absolute;width:120mm;height:120mm;right:-45mm;top:-30mm">{BA.drum('#fff', BA.GOLD, .7, .18, .6)}</svg>
+  <div><div class="card" style="height:74mm;background:linear-gradient(160deg,#2B4FA0,#1E3D86)"><svg viewBox="-300 -300 600 600" style="position:absolute;width:120mm;height:120mm;right:-45mm;top:-30mm">{BA.drum('#fff', .7, .32)}</svg>
    <div style="position:absolute;left:6mm;bottom:7mm;font:500 14pt/1.15 Lora;color:#fff">Vietnam Business<br><span style="color:var(--gold)">Summit 2026</span></div></div>
    <div class="ok" style="margin-top:3mm">Đúng</div><p class="small">Họa tiết cỡ lớn, tràn ra ngoài mép, nét mảnh và mờ. Chữ đặt ở vùng trống.</p></div>
-  <div><div class="card x" style="height:74mm;background:var(--blue)"><div style="display:grid;grid-template-columns:repeat(4,1fr);align-content:center;height:100%">{''.join(f'<svg viewBox="-300 -300 600 600" style="width:100%;height:100%">{BA.drum("#fff", BA.GOLD, 1.6, .9, 1)}</svg>' for _ in range(8))}</div></div>
+  <div><div class="card x" style="height:74mm;background:var(--blue)"><div style="display:grid;grid-template-columns:repeat(4,1fr);align-content:center;height:100%">{''.join(f'<svg viewBox="-300 -300 600 600" style="width:100%;height:100%">{BA.drum("#fff", 2, .9)}</svg>' for _ in range(8))}</div></div>
    <div class="bad" style="margin-top:3mm">Sai</div><p class="small">Họa tiết nhỏ, lặp dày đặc, màu đậm: lấn át nội dung và trông như giấy gói quà.</p></div>
-  <div><div class="card x" style="height:74mm;background:#fff;box-shadow:inset 0 0 0 .25mm var(--hair)"><svg viewBox="-300 -300 600 600" style="position:absolute;width:60mm;height:60mm;left:50%;top:50%;transform:translate(-50%,-50%)">{BA.drum('#C23B22', '#2E9E5B', 1.4, .9, 1)}</svg></div>
+  <div><div class="card x" style="height:74mm;background:#fff;box-shadow:inset 0 0 0 .25mm var(--hair)"><svg viewBox="-300 -300 600 600" style="position:absolute;width:60mm;height:60mm;left:50%;top:50%;transform:translate(-50%,-50%)">{BA.drum('#C23B22', 1.4, .9)}</svg></div>
    <div class="bad" style="margin-top:3mm">Sai</div><p class="small">Đổi sang màu ngoài bảng màu, hoặc đặt họa tiết vào giữa như một logo thứ hai.</p></div></div>
  <ul class="rules" style="margin-top:6mm;columns:2;column-gap:12mm">
-  <li>Mỗi bố cục dùng <b>một</b> họa tiết chính.</li><li>Trên nền xanh: nét trắng, độ đậm 12–20%; phần sao và chấm màu vàng.</li>
-  <li>Trên nền sáng: nét xanh, độ đậm 8–15%; không dùng vàng đậm.</li><li>Không đặt họa tiết phía sau đoạn văn dài, chỉ dùng ở vùng trống.</li>
-  <li>Không ghép họa tiết với logo thành một khối mới.</li><li>Không dùng ảnh chụp trống đồng thay cho họa tiết vẽ nét.</li></ul>'''))
+  <li>Mỗi bố cục dùng <b>một</b> họa tiết chính.</li><li>Trên nền xanh: nét trắng, độ đậm 20–40%. Cung vàng, nếu có, nằm ngoài mặt trống.</li>
+  <li>Trên nền sáng: nét xanh, độ đậm 15–45%; không dùng vàng đậm.</li><li>Không đặt họa tiết phía sau đoạn văn dài, chỉ dùng ở vùng trống.</li>
+  <li>Không ghép họa tiết với logo thành một khối mới.</li><li>Không dùng ảnh chụp trống đồng thay cho họa tiết nét viền.</li>
+  <li><b>Hoa văn trống chỉ lấy từ file có sẵn trong 04_Graphics.</b> Không vẽ thêm, không bớt, không ghép hoa văn khác.</li><li>Không lật gương: hình trên mặt trống giữ đúng chiều như trong logo.</li></ul>'''))
 
 # ================================================================ 08 ICONS & ILLUSTRATION
 P.append(opener(6, 'Icon và minh họa', 'Bộ icon có hai cấp: 48 icon nhỏ cho giao diện và văn bản, và 24 hero icon thiết kế riêng cho các lĩnh vực hoạt động của VCCI. Phần này cũng nêu nguyên tắc vẽ minh họa.',
@@ -742,14 +743,14 @@ P.append(page(9, f'''<h2>Tài liệu và biểu đồ <em>từ mã</em></h2>
 
 P.append(page(9, f'''<h2>Kênh số và <em>sự kiện</em></h2>
  <div class="grid" style="grid-template-columns:1.55fr .75fr .95fr;gap:6mm;align-items:start">
-  <div>{tpl('mock_website.jpg', '100%')}<p class="small" style="margin-top:2.4mm">Website: logo đầy đủ trên thanh điều hướng sáng, khối hero xanh có họa tiết vòng trống.</p>
+  <div>{tpl('mock_website.jpg', '100%')}<p class="small" style="margin-top:2.4mm">Website: logo đầy đủ trên thanh điều hướng sáng, khối hero xanh có họa tiết trống đồng.</p>
    <div style="margin-top:5mm">{tpl('mock_social.jpg', '100%')}<p class="small" style="margin-top:2.4mm">Mạng xã hội: ba khuôn mẫu Quan điểm, Cột mốc, Chương trình. Logo luôn trên ô nền sáng khi đặt trên nền xanh.</p></div></div>
   <div>{tpl('mock_app.jpg', '100%')}<p class="small" style="margin-top:2.4mm">Ứng dụng hội viên: logo trên ô nền sáng trong thanh tiêu đề.</p></div>
   <div>{tpl('mock_poster.jpg', '100%')}<p class="small" style="margin-top:2.4mm">Poster sự kiện A2.</p>
    <div style="margin-top:4mm">{tpl('mock_badge.jpg', '100%')}<p class="small" style="margin-top:2.4mm">Thẻ đại biểu: đầu thẻ nền sáng, dải vàng ghi tên sự kiện.</p></div></div></div>'''))
 
 assets = [('01_Logo', 'Logo chính, logo kèm tên, bản trên ô nền sáng: SVG, PNG, PDF; bản gốc .CDR'), ('02_Colour', 'Bảng màu, thang sắc độ, màu trạng thái, màu biểu đồ: Office theme, Adobe ASE, CSS, JSON'),
-          ('03_Fonts', 'Lora, Be Vietnam Pro, JetBrains Mono (mã nguồn) và giấy phép SIL OFL'), ('04_Graphics', 'Vòng trống, mặt trời 14 cánh, cung chữ C, trường chấm'),
+          ('03_Fonts', 'Lora, Be Vietnam Pro, JetBrains Mono (mã nguồn) và giấy phép SIL OFL'), ('04_Graphics', 'Trống đồng nét viền, mặt trời 14 cánh, cung chữ C, trường chấm'),
           ('05_Icons', '48 icon giao diện, 24 hero icon; quy cách trong ICON_SPEC.md'), ('06_Templates', 'Template Word (thư, báo cáo, thư mời), PowerPoint 16:9, theme biểu đồ Python, R, Stata'),
           ('07_Guidelines', 'Tài liệu này'), ('brand-tokens.json', 'Mọi thông số ở dạng phần mềm đọc được, dành cho lập trình viên')]
 P.append(page(9, f'''<div class="grid" style="grid-template-columns:1.1fr 1fr;gap:12mm">
@@ -759,7 +760,7 @@ P.append(page(9, f'''<div class="grid" style="grid-template-columns:1.1fr 1fr;ga
 
 # ================================================================ BACK COVER
 P.append(f'''<section class="page" style="background:linear-gradient(160deg,#2B4FA0,#1E3D86)">
- <svg viewBox="-300 -300 600 600" style="position:absolute;width:260mm;height:260mm;left:-60mm;top:-40mm">{BA.drum('#fff', BA.GOLD, .5, .14, .5)}</svg>
+ <svg viewBox="-300 -300 600 600" style="position:absolute;width:260mm;height:260mm;left:-60mm;top:-40mm">{BA.drum('#fff', .45, .22)}</svg>
  <div style="position:absolute;right:20mm;bottom:22mm;width:150mm;height:62mm;background:var(--paper);border-radius:1.2mm;padding:9mm 10mm">
   <img src="{LOGO}" style="width:66mm">
   <div style="margin-top:7mm;font:600 9pt BVP;color:var(--blue)">Liên đoàn Thương mại và Công nghiệp Việt Nam</div>

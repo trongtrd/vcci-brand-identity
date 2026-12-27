@@ -21,7 +21,7 @@ Your job is the **icon system**. The next steps depend on it: Claude will build 
 | Logo | Vector master decoded from the client's CorelDRAW file. Lockups, logo on a light plate, PNG/PDF/SVG exports. | `reference/VCCI_Logo_Primary.svg` |
 | Colour | Locked (see below). | `reference/VCCI_Colours.json` |
 | Typography | Lora (display serif) + Be Vietnam Pro (text sans). | `reference/brand-tokens.json` |
-| Graphic motifs | Drum-ring line art, 14-ray "Radiance" star, C-arc pattern, drum-dot field. | `reference/*.svg` |
+| Graphic motifs | The logo's drum and its 14-ray sun in outline, C-arc pattern, dot field. (December 2026: they replace the hand-drawn "Drum-Ring" and "Radiance", withdrawn because details were wrong for a Đông Sơn drum.) | `reference/*.svg` |
 | Brand board | One-page summary of the whole system. | `reference/VCCI_Brand_Board_preview.jpg` |
 | Interim icons | 12 placeholder line icons. Use them as a style starting point, not as the final set. | `reference/interim-icons/` |
 
@@ -146,7 +146,7 @@ Include `HANDBACK_TO_CLAUDE.md` with:
 - `reference/VCCI_Brand_Board_preview.jpg`: the whole brand on one board. **Look at this first.**
 - `reference/VCCI_Logo_Primary.svg` and `_1200px.png`: logo, for visual context only.
 - `reference/VCCI_Colours.json`, `reference/brand-tokens.json`: the exact system values.
-- `reference/VCCI_Drum-Ring_Line_Transparent_Blue.svg`, `reference/VCCI_Radiance-14_Blue.svg`: the motif DNA.
+- `reference/VCCI_Drum_Line_Blue.svg`, `reference/VCCI_Sun-14_Line_Blue.svg`: the motif DNA.
 - `reference/interim-icons/`: the current 12-icon style (24 px, stroke 1.6).
 - `templates/`: 24 px and 64 px keyline grids.
 

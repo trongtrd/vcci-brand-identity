@@ -449,7 +449,7 @@ class Deck:
         self.fit_title(s, 101, sd['title'], base=44, width=5.6, max_lines=3)   # 6.2 in wide; long Vietnamese words wrap early
         sub = next((b['text'] for b in sd['blocks'] if b['t'] == 'p'), None)
         if sub: self.put(s, 102, [sub])
-        arc = s.shapes.add_shape(MSO_SHAPE.ARC, inch(789 / 120), inch(299 / 120), inch(1422 / 120), inch(1422 / 120))
+        arc = s.shapes.add_shape(MSO_SHAPE.ARC, inch(743.7 / 120), inch(238 / 120), inch(1512.6 / 120), inch(1544 / 120))   # around the drum, never across it
         arc.name = 'Cung vàng'
         for i, k in enumerate((number - 1, number)):      # degrees clockwise from three o'clock; python-pptx counts in 100000ths, PowerPoint in 60000ths
             arc.adjustments[i] = (188 + 83 * k / total) * .6

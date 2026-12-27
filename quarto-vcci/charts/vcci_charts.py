@@ -4,7 +4,7 @@
     import matplotlib.pyplot as plt
     import vcci_charts as vcci
 
-    vcci.use()                          # vcci.use("en") for a decimal point
+    vcci.use()                          # vcci.use("en") for a decimal point; vcci.use(slides=True) in a vcci-slides deck
     fig, ax = plt.subplots()
     bars = ax.bar(years, values)
     vcci.highlight(bars, -1)            # one value in Drum Gold, with its label
@@ -39,6 +39,7 @@ CMAPS = {
     'vcci_div_c': LinearSegmentedColormap.from_list('vcci_div_c', DIVERGING),
 }
 _lang = ['vi']
+_k = [1]   # 2 on slides: text, lines and spacing twice as large
 
 
 def _has_fonts():
@@ -62,12 +63,20 @@ def load_fonts(fonts_dir=None):
     return _has_fonts()
 
 
-def use(lang='vi', fonts_dir=None):
-    """Apply the VCCI style. lang "vi": decimal comma (2,5) and thousands point (12.500); "en": 2.5 and 12,500."""
+def use(lang='vi', fonts_dir=None, slides=False):
+    """Apply the VCCI style. lang "vi": decimal comma (2,5) and thousands point (12.500); "en": 2.5 and 12,500.
+    slides: for a vcci-slides deck, text at 17 pt and no white ground."""
     if not load_fonts(fonts_dir):
         import warnings
         warnings.warn('vcci_charts: Lora and Be Vietnam Pro not found; install them or pass fonts_dir')
     mpl.style.use(STYLE)
+    _k[0] = 2 if slides else 1
+    if slides:
+        for key in ('font.size', 'axes.labelsize', 'axes.titlesize', 'axes.titlepad', 'axes.labelpad', 'legend.fontsize', 'axes.linewidth', 'grid.linewidth',
+                    'xtick.labelsize', 'ytick.labelsize', 'xtick.major.size', 'xtick.major.width', 'xtick.major.pad', 'ytick.major.pad',
+                    'lines.linewidth', 'lines.markersize'):
+            mpl.rcParams[key] = 2 * mpl.rcParams[key]
+        mpl.rcParams.update({'figure.figsize': (10.4, 5.5), 'figure.facecolor': 'none', 'axes.facecolor': 'none', 'savefig.facecolor': 'none'})
     for name, cmap in CMAPS.items():
         if name not in mpl.colormaps: mpl.colormaps.register(cmap)
     mpl.rcParams['image.cmap'] = 'vcci_seq_c'
@@ -96,12 +105,12 @@ def title(ax, text, subtitle=None):
     In a Quarto document the figure caption (fig-cap) usually plays this role."""
     ax._vcci_title = (text, subtitle)
     above = mpl.rcParams['axes.titlepad']
-    if getattr(ax, '_vcci_legend', False): above += 16
+    if getattr(ax, '_vcci_legend', False): above += 16 * _k[0]
     if getattr(ax, '_vcci_sub', None): ax._vcci_sub.remove(); ax._vcci_sub = None
     if subtitle:
         ax._vcci_sub = ax.annotate(subtitle, xy=(0, 1), xycoords='axes fraction', xytext=(0, above), textcoords='offset points',
-                    ha='left', va='bottom', color=COLOURS['Slate'], fontsize=8.5)
-        above += 14
+                    ha='left', va='bottom', color=COLOURS['Slate'], fontsize=8.5 * _k[0])
+        above += 14 * _k[0]
     ax.set_title(text, loc='left', fontfamily=DISPLAY_FONT, fontweight=500, color=COLOURS['VCCI Blue'],
                  fontsize=mpl.rcParams['axes.titlesize'], pad=above)
 
@@ -116,7 +125,7 @@ def legend(ax, **kwargs):
 
 def source(fig, text):
     """Source line under the chart, caption size, Slate: "Nguồn: VCCI, Khảo sát PCI 2025"."""
-    fig.text(0, 0, text, ha='left', va='top', fontsize=7.5, color=COLOURS['Slate'], transform=fig.transFigure)
+    fig.text(0, 0, text, ha='left', va='top', fontsize=7.5 * _k[0], color=COLOURS['Slate'], transform=fig.transFigure)
 
 
 def label(ax, bars, digits=1, which=None):
@@ -128,9 +137,9 @@ def label(ax, bars, digits=1, which=None):
         v = b.get_width() if horizontal else b.get_height()
         ax.annotate(number(v, digits), xy=(b.get_x() + b.get_width() if horizontal else b.get_x() + b.get_width() / 2,
                                            b.get_y() + b.get_height() / 2 if horizontal else b.get_y() + b.get_height()),
-                    xytext=(3, 0) if horizontal else (0, 3), textcoords='offset points',
+                    xytext=(3 * _k[0], 0) if horizontal else (0, 3 * _k[0]), textcoords='offset points',
                     ha='left' if horizontal else 'center', va='center' if horizontal else 'bottom',
-                    fontfamily=DISPLAY_FONT, fontweight=500, fontsize=8.5, color=COLOURS['VCCI Blue'])
+                    fontfamily=DISPLAY_FONT, fontweight=500, fontsize=8.5 * _k[0], color=COLOURS['VCCI Blue'])
 
 
 def highlight(bars, index, digits=1, others=None):
@@ -150,5 +159,5 @@ def line_labels(ax, digits=None):
         colour = line.get_color()
         if colour.upper() == COLOURS['Sky']: colour = SKY_TEXT   # Sky is too light for small text
         text = name if digits is None else f'{name} {number(y, digits)}'
-        ax.annotate(text, xy=(x, y), xytext=(5, 0), textcoords='offset points', va='center', ha='left',
-                    color=colour, fontsize=8, fontweight=600)
+        ax.annotate(text, xy=(x, y), xytext=(5 * _k[0], 0), textcoords='offset points', va='center', ha='left',
+                    color=colour, fontsize=8 * _k[0], fontweight=600)

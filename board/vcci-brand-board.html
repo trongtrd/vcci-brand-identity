@@ -535,13 +535,13 @@ p{font:400 19px/1.62 BVP;color:var(--slate)}
 
 <!-- ============ 06 GRAPHIC LANGUAGE ============ -->
 <section class="card g c-navy" style="grid-column:span 5">
-  <div class="cl"><span class="n">06</span><span class="t">Graphic Language</span><span class="r"></span><span class="m">Drawn from the drum</span></div>
+  <div class="cl"><span class="n">06</span><span class="t">Graphic Language</span><span class="r"></span><span class="m">Taken from the logo</span></div>
   <svg id="gRing" viewBox="-300 -300 600 600" style="position:absolute;left:50%;top:54%;width:780px;height:780px;transform:translate(-50%,-50%)"></svg>
-    <div class="capb"><span class="cap" style="color:#fff"><b style="color:var(--gold)">06.1</b>&nbsp; Drum‑ring supergraphic</span><span class="cap" style="color:rgba(255,255,255,.5)">Covers · Stage · Signage</span></div>
+    <div class="capb"><span class="cap" style="color:#fff"><b style="color:var(--gold)">06.1</b>&nbsp; Drum supergraphic</span><span class="cap" style="color:rgba(255,255,255,.5)">Covers · Stage · Signage</span></div>
 </section>
 <section class="card g" style="grid-column:span 3;background:var(--gold)">
   <svg id="gStar" viewBox="-300 -300 600 600" style="position:absolute;left:50%;top:47%;width:560px;height:560px;transform:translate(-50%,-50%)"></svg>
-  <div class="capb"><span class="cap" style="color:var(--navy)"><b>06.2</b>&nbsp; Radiance — 14 rays</span></div>
+  <div class="capb"><span class="cap" style="color:var(--navy)"><b>06.2</b>&nbsp; Drum sun — 14 rays</span></div>
 </section>
 <section class="card g c-ivory" style="grid-column:span 2">
   <svg id="gArc" style="position:absolute;inset:0;width:100%;height:100%"></svg>
@@ -549,7 +549,7 @@ p{font:400 19px/1.62 BVP;color:var(--slate)}
 </section>
 <section class="card g c-white" style="grid-column:span 2">
   <svg id="gDots" style="position:absolute;inset:0;width:100%;height:100%"></svg>
-  <div class="capb" style="background:#fff;left:0;right:0;bottom:0;padding:22px 30px"><span class="cap"><b>06.4</b>&nbsp; Drum‑dot field</span></div>
+  <div class="capb" style="background:#fff;left:0;right:0;bottom:0;padding:22px 30px"><span class="cap"><b>06.4</b>&nbsp; Dot field</span></div>
 </section>
 
 <!-- ============ 07 ICONS ============ -->
@@ -643,7 +643,7 @@ p{font:400 19px/1.62 BVP;color:var(--slate)}
   </div>
   <div style="position:absolute;left:470px;right:44px;top:200px;color:#fff">
     <div style="font:500 34px/1.18 Lora">Blue headers.<br><em style="color:var(--gold)">Gold signatures.</em><br>Serif moments.</div>
-    <p style="color:rgba(255,255,255,.62);font-size:16.5px;margin-top:22px">The product inherits the print system 1:1 — the logo sits on a paper plate, the drum‑ring is the quiet backdrop.</p>
+    <p style="color:rgba(255,255,255,.62);font-size:16.5px;margin-top:22px">The product inherits the print system 1:1 — the logo sits on a paper plate, the drum is the quiet backdrop.</p>
     <div style="margin-top:34px;display:grid;gap:12px">
       <div style="display:flex;align-items:center;gap:14px"><i style="width:34px;height:34px;border-radius:8px;background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)"></i><span class="cap" style="color:rgba(255,255,255,.7)">Blue · 60</span></div>
       <div style="display:flex;align-items:center;gap:14px"><i style="width:34px;height:34px;border-radius:8px;background:var(--paper)"></i><span class="cap" style="color:rgba(255,255,255,.7)">Paper · 30</span></div>
@@ -753,7 +753,7 @@ p{font:400 19px/1.62 BVP;color:var(--slate)}
   <div class="rules">
     <div><b>1</b><span><strong>Margins = 2x.</strong> Page margins equal twice the drum radius of the logo as placed.</span></div>
     <div><b>2</b><span><strong>Blue logo on light grounds only.</strong> On dark fields, use the Paper plate — never white letters.</span></div>
-    <div><b>3</b><span><strong>One gold gesture</strong> per composition: a rule, a word, or the drum ring.</span></div>
+    <div><b>3</b><span><strong>One gold gesture</strong> per composition: a rule, a word, or an arc around the drum.</span></div>
     <div><b>4</b><span><strong>40% negative space</strong> minimum. Radius 4 px print, 8 px UI.</span></div>
   </div>
 </section>
@@ -770,40 +770,21 @@ p{font:400 19px/1.62 BVP;color:var(--slate)}
 <script>
 const NS='http://www.w3.org/2000/svg';
 const P=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
-function starPts(R,r,n=14,rot=0){let s=[];for(let i=0;i<n*2;i++){const a=rot+i*Math.PI/n;const[x,y]=P(a,i%2?r:R);s.push(x.toFixed(2)+','+y.toFixed(2))}return s.join(' ')}
-// Drum ring line art, radius 280 in a -300..300 box
-function drum(o){
-  const c=o.c||'#fff', g=o.g||c, w=o.w||1, op=o.op??1, gop=o.gop??op, R=280;
-  let s=`<g fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}">`;
-  [1,.965,.93,.78,.76,.72].forEach(k=>s+=`<circle r="${R*k}"/>`);
-  for(let i=0;i<144;i++){const a=i*Math.PI*2/144;const[x1,y1]=P(a,R*.93),[x2,y2]=P(a,R*.965);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
-  for(let i=0;i<96;i++){const a=i*Math.PI*2/96;const[x1,y1]=P(a,R*.72),[x2,y2]=P(a,R*.76);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
-  s+=`</g><g fill="${c}" opacity="${op}">`;
-  for(let i=0;i<72;i++){const[x,y]=P(i*Math.PI*2/72+.04,R*.855);s+=`<circle cx="${x}" cy="${y}" r="${1.6*w}"/>`}
-  s+=`</g><g fill="none" stroke="${g}" stroke-width="${w*1.2}" opacity="${gop}"><polygon points="${starPts(R*.62,R*.2)}"/><circle r="${R*.13}"/></g>`;
-  s+=`<g fill="${g}" opacity="${gop}">`;
-  for(let i=0;i<14;i++){const a=(i+.5)*Math.PI*2/14;[[.5,0],[.44,-.05],[.44,.05]].forEach(([k,d])=>{const[x,y]=P(a+d,R*k);s+=`<circle cx="${x}" cy="${y}" r="${2.2*w}"/>`})}
-  return s+'</g>';
-}
+// The drum of the logo in fine outline (brand-assets/04_Graphics), 560 high in a -300..300 box. Never redrawn here.
+const GRAPHICS='../brand-assets/04_Graphics/';
+const drum=op=>`<image href="${GRAPHICS}VCCI_Drum_Line_White.svg" x="-280" y="-280" width="560" height="560" opacity="${op}"/>`;
 const put=(sel,html)=>document.querySelectorAll(sel).forEach(e=>e.innerHTML=html);
-document.getElementById('heroRing').innerHTML=`<g transform="scale(1.7)">${drum({c:'#fff',g:'#FFCD00',w:.8,op:.14,gop:.7})}</g>`;
-put('#gRing',drum({c:'#fff',g:'#FFCD00',w:.9,op:.22,gop:.7}));
-put('.bcring',drum({c:'#fff',g:'#FFCD00',w:1.1,op:.13,gop:.4}));
-put('.phring',drum({c:'#fff',g:'#FFCD00',w:.9,op:.08,gop:.22}));
-put('.mring',drum({c:'#fff',g:'#FFCD00',w:1.4,op:.14,gop:.4}));
-put('.wring',drum({c:'#fff',g:'#FFCD00',w:1,op:.12,gop:.35}));
-put('.pring',drum({c:'#fff',g:'#FFCD00',w:1,op:.16,gop:.55}));
-put('.sring',drum({c:'#fff',g:'#FFCD00',w:1.4,op:.16,gop:.5}));
-put('.bring',drum({c:'#fff',g:'#FFCD00',w:1.6,op:.16,gop:.5}));
-// radiance
-(function(){let s='<g fill="none" stroke="#264896">';
- s+=`<polygon points="${starPts(250,70)}" stroke-width="2.2"/>`;
- s+=`<polygon points="${starPts(190,56)}" stroke-width="1.2" opacity=".55"/>`;
- s+=`<polygon points="${starPts(130,40)}" stroke-width="1" opacity=".35"/>`;
- s+=`<circle r="34" stroke-width="2.2"/><circle r="268" stroke-width="1" opacity=".4"/><circle r="282" stroke-width="1" opacity=".25"/>`;
- for(let i=0;i<14;i++){const a=(i+.5)*Math.PI*2/14;const[x1,y1]=P(a,96),[x2,y2]=P(a,268);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width=".8" opacity=".3"/>`}
- s+='</g><circle r="34" fill="#264896"/>';
- document.getElementById('gStar').innerHTML=s})();
+document.getElementById('heroRing').innerHTML=`<g transform="scale(1.7)">${drum(0.28)}</g>`;
+put('#gRing',drum(0.41));
+put('.bcring',drum(0.26));
+put('.phring',drum(0.18));
+put('.mring',drum(0.28));
+put('.wring',drum(0.24));
+put('.pring',drum(0.31));
+put('.sring',drum(0.31));
+put('.bring',drum(0.31));
+// the sun of the drum, with its feather motifs
+document.getElementById('gStar').innerHTML=`<image href="${GRAPHICS}VCCI_Sun-14_Line_Blue.svg" x="-280" y="-280" width="560" height="560"/>`;
 // C-arc glyph from the logo: ring cut at +0.35R, inner radius = 0.6R
 function carc(R){const ri=R*.6,cx=R*.35,yo=Math.sqrt(R*R-cx*cx),yi=Math.sqrt(ri*ri-cx*cx);
  return `M${cx},${-yo} A${R},${R} 0 1 0 ${cx},${yo} L${cx},${yi} A${ri},${ri} 0 1 1 ${cx},${-yi} Z`}
@@ -865,7 +846,7 @@ document.getElementById('scale').innerHTML=[8,16,24,32,48,64,96,128].map(v=>`<di
  s+=`<text x="${m}" y="${m+108}" font-family="Lora" font-weight="500" font-size="21" fill="#264896">2026</text>`;
  for(let i=0;i<9;i++){s+=`<rect x="${m}" y="${m+140+i*12}" width="${(i%4==3)?120:W-2*m-(i%3)*18}" height="3.2" rx="1" fill="#D9D4C8"/>`}
  s+=`<rect x="${m}" y="${H-m-120}" width="${W-2*m}" height="120" fill="#264896"/>`;
- s+=`<g transform="translate(${W-m-60},${H-m-60}) scale(.3)">${drum({c:'#fff',g:'#FFCD00',w:2.4,op:.25,gop:.7})}</g>`;
+ s+=`<g transform="translate(${W-m-60},${H-m-60}) scale(.3)">${drum(0.46)}</g>`;
  s+=`<text x="${m-4}" y="${m-8}" font-family="BVP" font-size="8" font-weight="600" fill="#9C570C" letter-spacing="1">2x</text>`;
  p.innerHTML=s+'</svg>'})();
 // isometric gift box

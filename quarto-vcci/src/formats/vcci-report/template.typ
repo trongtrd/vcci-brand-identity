@@ -99,7 +99,7 @@
           block(above: 5mm, text(font: VCCI-FONT.text, size: 11pt, fill: VCCI.slate, subtitle))
         }
       }))
-      // blue lower part with drum-ring line art, gold rule, details and hero icon
+      // blue lower part with the drum of the logo in outline, gold rule, details and hero icon
       place(top + left, dy: 178mm, block(width: 210mm, height: 119mm, fill: VCCI-COVER-BLUE, clip: true, {
         place(top + left, dx: 105mm, dy: -40mm, vcci-ring(250mm))
         place(top + left, dx: 22mm, dy: 20mm, rect(width: 16mm, height: 0.9mm, fill: VCCI.gold, stroke: none))

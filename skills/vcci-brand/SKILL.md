@@ -1,6 +1,6 @@
 ---
 name: vcci-brand
-description: Áp dụng Bộ nhận diện thương hiệu VCCI (Liên đoàn Thương mại và Công nghiệp Việt Nam) cho tài liệu. Dùng khi người dùng muốn định dạng một file Word thô thành báo cáo VCCI, chuyển một file PowerPoint thô (hoặc dàn ý, báo cáo) thành bài trình bày VCCI, soạn báo cáo, working paper, tờ trình VCCI bằng Quarto, vẽ biểu đồ theo màu VCCI bằng Python (matplotlib), R (ggplot2) hay Stata, hoặc hỏi về logo, màu, font, quy tắc thương hiệu VCCI. Use for any request to turn a raw .docx into a VCCI-branded report, a raw .pptx or outline into a VCCI-branded presentation, to write a VCCI report, working paper or memo in Quarto, to style charts in matplotlib, ggplot2 or Stata with the VCCI theme, or to apply VCCI brand colours, fonts and logo rules.
+description: Áp dụng Bộ nhận diện thương hiệu VCCI (Liên đoàn Thương mại và Công nghiệp Việt Nam) cho tài liệu. Dùng khi người dùng muốn định dạng một file Word thô thành báo cáo VCCI, chuyển một file PowerPoint thô (hoặc dàn ý, báo cáo) thành bài trình bày VCCI, soạn báo cáo, working paper, tờ trình, bài trình bày VCCI bằng Quarto, vẽ biểu đồ theo màu VCCI bằng Python (matplotlib), R (ggplot2) hay Stata, hoặc hỏi về logo, màu, font, quy tắc thương hiệu VCCI. Use for any request to turn a raw .docx into a VCCI-branded report, a raw .pptx or outline into a VCCI-branded presentation, to write a VCCI report, working paper, memo or slide deck in Quarto, to style charts in matplotlib, ggplot2 or Stata with the VCCI theme, or to apply VCCI brand colours, fonts and logo rules.
 ---
 
 # VCCI Brand: báo cáo Word, bài trình bày PowerPoint, tài liệu Quarto và biểu đồ
@@ -70,7 +70,7 @@ Ví dụ: [examples/sample-deck.md](examples/sample-deck.md) → [examples/sampl
 
 ## C. Tài liệu Quarto và biểu đồ bằng mã
 
-Dùng khi người dùng viết bằng Markdown hoặc Quarto (nhóm nghiên cứu), cần working paper hay tờ trình, hoặc vẽ biểu đồ bằng Python, R, Stata. Extension nằm trong `quarto-vcci/` của repo; hướng dẫn đầy đủ ở `quarto-vcci/README.md`.
+Dùng khi người dùng viết bằng Markdown hoặc Quarto (nhóm nghiên cứu), cần working paper, tờ trình hay slide HTML, hoặc vẽ biểu đồ bằng Python, R, Stata. Extension nằm trong `quarto-vcci/` của repo; hướng dẫn đầy đủ ở `quarto-vcci/README.md`.
 
 1. **Chọn định dạng** và chép mẫu tương ứng từ `quarto-vcci/templates/`:
 
@@ -79,21 +79,23 @@ Dùng khi người dùng viết bằng Markdown hoặc Quarto (nhóm nghiên c�
    | `vcci-report` | `report.qmd` | Báo cáo tư vấn: bìa, mục lục, chương, bìa sau; trích dẫn Chicago chú thích cuối trang |
    | `vcci-wp` | `wp.qmd`, `references.bib` | Working paper: số hiệu, tóm tắt song ngữ, mã JEL; trích dẫn APA |
    | `vcci-memo` | `memo.qmd` | Tờ trình: Gửi, Từ, Về việc, chữ ký; trích dẫn Chicago |
+   | `vcci-slides` | `slides.qmd` | Bài trình bày Reveal.js, một file HTML: bìa, phần, thẻ số liệu, biểu đồ, mã QR. Người dùng cần PowerPoint thì làm theo phần B |
    | biểu đồ R | `charts.qmd` | Báo cáo có biểu đồ ggplot2 chạy trong tài liệu |
 
-2. **Cài extension và dựng** trong thư mục làm việc. Dự án mới: `quarto use template trongtrd/vcci-quarto` (tạo mẫu báo cáo mang tên thư mục, kèm `wp.qmd`, `memo.qmd`, `charts.qmd`, `charts/`). Dự án đã có:
+2. **Cài extension và dựng** trong thư mục làm việc. Dự án mới: `quarto use template trongtrd/vcci-quarto` (tạo mẫu báo cáo mang tên thư mục, kèm `wp.qmd`, `memo.qmd`, `slides.qmd`, `charts.qmd`, `charts/`). Dự án đã có:
    ```bash
    quarto add trongtrd/vcci-quarto --no-prompt
    quarto render report.qmd
    ```
    Không có mạng thì cài từ repo này: `quarto add "<repo>/quarto-vcci" --no-prompt`.
-   Mỗi định dạng ra PDF (Typst, bản phát hành) và Word (`--to vcci-report-docx`, để đồng nghiệp sửa). Khóa YAML của từng định dạng ở `quarto-vcci/README.md`. Gửi, Từ của tờ trình là `recipient`, `sender` (không dùng `to`, `from`). Tên người Việt trong `.bib` viết trong ngoặc nhọn: `{Nguyễn Thị Hạnh}`.
+   Báo cáo, working paper, tờ trình ra PDF (Typst, bản phát hành) và Word (`--to vcci-report-docx`, để đồng nghiệp sửa). Bài trình bày ra HTML; PDF thì mở bằng Edge hay Chrome, nhấn E rồi in (không dùng `msedge --print-to-pdf`: lệnh này không chờ slide dàn trang). Khóa YAML của từng định dạng ở `quarto-vcci/README.md`. Gửi, Từ của tờ trình là `recipient`, `sender` (không dùng `to`, `from`). Tên người Việt trong `.bib` viết trong ngoặc nhọn: `{Nguyễn Thị Hạnh}`.
 
 3. **Biểu đồ:** chép file theme từ `quarto-vcci/charts/` (hoặc `brand-assets/06_Templates/Charts/`) cạnh file mã; cách dùng đầy đủ ở `charts/README.md`.
    - Python: `import vcci_charts as vcci; vcci.use()`, rồi `vcci.highlight()`, `vcci.title()`, `vcci.source()`.
    - R: `source("theme_vcci.R"); vcci_setup()`, rồi `vcci_highlight()`, `scale_fill_vcci()`, `label_vcci()`.
    - Stata: `do vcci_graph.do`, rồi `graph export ten.svg`.
    - Trong tài liệu Quarto, chú thích hình (`fig-cap`) nêu thông điệp; nguồn ghi dưới biểu đồ. Bài tiếng Anh: `vcci.use("en")`, `vcci_setup("en")`, `do vcci_graph.do en`.
+   - Trong bài trình bày: Python `vcci.use(slides=True)`, Stata `scale(1.6) xsize(10.4) ysize(5.5)`; R tự nhận ra. Slide có cột vàng thì thêm `{.gold-used}` vào tiêu đề để bỏ gạch vàng.
 
 4. **Tự kiểm tra:** xem ảnh từng trang PDF (bìa, bảng dài, biểu đồ, chú thích cuối trang). Mã, lệnh, tên file viết trong định dạng mã (`` `...` `` hoặc khối ```` ``` ````): extension đặt chúng bằng JetBrains Mono, tô cú pháp theo màu VCCI.
 
@@ -104,6 +106,7 @@ Dùng khi người dùng viết bằng Markdown hoặc Quarto (nhóm nghiên c�
 ## Quy tắc thương hiệu bắt buộc
 
 - Logo chỉ có một phiên bản màu: chữ VCCI Blue #264896, trống đồng giữ màu gốc, trên nền sáng. **Không** dùng logo chữ trắng (kiêng kị văn hóa), logo chữ vàng, hay trống đồng đứng riêng. Trên nền tối, logo đặt trên ô nền sáng Paper #FBF9F4. Template đã đặt sẵn logo; không thêm hay sửa logo.
+- Hoa văn trống đồng: **không tự vẽ**, không thêm bớt, không lật gương. Template đã đặt sẵn; nếu cần thêm thì chỉ dùng `VCCI_Drum_Line_*` hoặc `VCCI_Sun-14_*` trong `brand-assets/04_Graphics`, lấy nguyên từ logo.
 - Font: Lora cho tiêu đề, Be Vietnam Pro cho nội dung. Không định dạng thủ công.
 - Màu chỉ lấy từ bảng màu VCCI (`brand-assets/brand-tokens.json`). Mỗi trang, mỗi slide chỉ **một điểm nhấn vàng** #FFCD00.
 - Biểu đồ: màu chuỗi theo thứ tự trong `dataviz` của `brand-tokens.json` (VCCI Blue, Sky, Drum Bronze, Slate, Bronze 20, Deep Navy); vàng chỉ nhấn một giá trị; trục cột bắt đầu từ 0; màu trạng thái (lỗi, cảnh báo, thành công) không dùng làm màu chuỗi.
@@ -111,4 +114,4 @@ Dùng khi người dùng viết bằng Markdown hoặc Quarto (nhóm nghiên c�
 
 ## Phạm vi hiện tại
 
-Có script cho **báo cáo Word** và **bài trình bày PowerPoint**; extension Quarto cho **báo cáo, working paper, tờ trình**; theme biểu đồ cho **matplotlib, ggplot2, Stata**. Thư, công văn (`VCCI_Letterhead.dotx`) và thư mời (`VCCI_Invitation.dotx`) có trong `brand-assets/06_Templates/` để dùng thủ công.
+Có script cho **báo cáo Word** và **bài trình bày PowerPoint**; extension Quarto cho **báo cáo, working paper, tờ trình, bài trình bày**; theme biểu đồ cho **matplotlib, ggplot2, Stata**. Thư, công văn (`VCCI_Letterhead.dotx`) và thư mời (`VCCI_Invitation.dotx`) có trong `brand-assets/06_Templates/` để dùng thủ công.

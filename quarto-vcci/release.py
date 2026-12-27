@@ -5,13 +5,13 @@
 The release repository is generated, never edited by hand. Its layout:
   _extensions/<format>/            the built extensions (build.py --check must pass first); users get _extensions/trongtrd/<format>
   template.qmd                     templates/report.qmd (quarto use template renames it to <folder>.qmd)
-  wp.qmd, memo.qmd, references.bib, charts.qmd
+  wp.qmd, memo.qmd, references.bib, charts.qmd, slides.qmd
   charts/                          chart themes and their README
-  examples/*.pdf, preview.png      rendered samples and the README picture made from them (the .docx samples go to the
-                                   GitHub release instead)
+  examples/*.pdf, preview.png      rendered samples and the README picture made from them (the .docx samples and
+                                   slides.html go to the GitHub release instead)
   README.md                        quarto-vcci/README.md without its <!-- dev-only --> blocks
   LICENSE.md, CHANGELOG.md, CITATION.cff, .quartoignore   from src/release/ (CITATION.cff gives GitHub's "Cite this repository")
-The version comes from the three src/formats/*/_extension.yml, which must agree.
+The version comes from the src/formats/*/_extension.yml, which must agree.
 Everything in --out except .git/ is replaced, so the folder always matches this export.
 """
 import argparse, os, re, shutil, subprocess, sys, tempfile
@@ -22,9 +22,9 @@ HERE = build.HERE
 REPO = 'trongtrd/vcci-quarto'
 SRC_RELEASE = os.path.join(HERE, 'src', 'release')
 TEMPLATES = {'template.qmd': 'report.qmd', 'wp.qmd': 'wp.qmd', 'memo.qmd': 'memo.qmd', 'references.bib': 'references.bib',
-             'charts.qmd': 'charts.qmd'}
+             'charts.qmd': 'charts.qmd', 'slides.qmd': 'slides.qmd'}
 EXPECTED = ['.quartoignore', 'CHANGELOG.md', 'CITATION.cff', 'LICENSE.md', 'README.md', '_extensions', 'charts', 'charts.qmd', 'examples',
-            'memo.qmd', 'references.bib', 'template.qmd', 'wp.qmd']
+            'memo.qmd', 'references.bib', 'slides.qmd', 'template.qmd', 'wp.qmd']
 
 
 def version():
@@ -73,13 +73,14 @@ def charts_readme(text):
 def charts_qmd(text):
     """The release keeps the chart themes in charts/; the template sources them from there."""
     return replace(text, 'source("theme_vcci.R", encoding = "UTF-8")   # chép theme_vcci.R (thư mục charts/ của quarto-vcci) cạnh file này',
-                   'source("charts/theme_vcci.R", encoding = "UTF-8")', 'templates/charts.qmd')
+                   'source("charts/theme_vcci.R", encoding = "UTF-8")', 'templates (charts.qmd, slides.qmd)')
 
 
+PREVIEW_SLIDES = [0, 1, 3, 7]   # slides.pdf: cover, a part, a chart, the closing slide
 PREVIEW = [('report.pdf', 0), ('report.pdf', 5), ('wp.pdf', 0), ('memo.pdf', 0)]   # cover, a chapter, first pages
 
 def preview():
-    """examples/preview.png for the README: four sample pages side by side, drawn from the sample PDFs."""
+    """examples/preview.png for the README: four sample pages side by side and four slides below, drawn from the sample PDFs."""
     import pymupdf
     from PIL import Image
     pages = []
@@ -91,6 +92,16 @@ def preview():
     x = pad
     for p in pages:
         out.paste(p, (x, pad)); x += p.width + gap
+    w = (out.width - 2 * pad - gap * (len(PREVIEW_SLIDES) - 1)) // len(PREVIEW_SLIDES)
+    deck = pymupdf.open(os.path.join(HERE, 'examples', 'slides.pdf'))
+    slides = []
+    for n in PREVIEW_SLIDES:
+        pix = deck[n].get_pixmap(matrix=pymupdf.Matrix(2 * w / deck[n].rect.width, 2 * w / deck[n].rect.width))
+        slides.append(Image.frombytes('RGB', (pix.width, pix.height), pix.samples).resize((w, round(w * pix.height / pix.width)), Image.LANCZOS))
+    whole = Image.new('RGB', (out.width, out.height + slides[0].height + gap), '#E9E4D8')
+    whole.paste(out, (0, 0))
+    for i, p in enumerate(slides): whole.paste(p, (pad + i * (w + gap), out.height))
+    out = whole
     out.save(os.path.join(HERE, 'examples', 'preview.png'), optimize=True)
 
 
@@ -101,7 +112,7 @@ def stage(dst, ver):
         shutil.copytree(os.path.join(build.OUT, fmt), os.path.join(dst, '_extensions', fmt))
     for name, src in TEMPLATES.items():
         text = open(os.path.join(HERE, 'templates', src), encoding='utf-8').read()
-        if name == 'charts.qmd': text = charts_qmd(text)
+        if name in ('charts.qmd', 'slides.qmd'): text = charts_qmd(text)
         open(os.path.join(dst, name), 'w', encoding='utf-8', newline='\n').write(text)
     os.makedirs(os.path.join(dst, 'charts'))
     for f in os.listdir(build.CHART_OUTS[0]):
@@ -150,6 +161,6 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True, help='release repository folder (created if missing; .git is kept)')
     a = ap.parse_args()
     ver = export(os.path.abspath(a.out))
-    docx = sorted(f for f in os.listdir(os.path.join(HERE, 'examples')) if f.endswith('.docx'))
+    docx = sorted(f for f in os.listdir(os.path.join(HERE, 'examples')) if f.endswith(('.docx', '.html')))
     print(f'exported vcci-quarto {ver} -> {os.path.abspath(a.out)}')
     print('attach to the GitHub release v' + ver + ':', ', '.join(f'examples/{f}' for f in docx))

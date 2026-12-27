@@ -12,6 +12,8 @@ Biểu đồ vẽ bằng Python, R hay Stata có cùng màu, chữ và đường
 
 **Cách dùng chung.** Chép file theme của công cụ bạn dùng vào cùng thư mục với file mã hoặc tài liệu Quarto. Mặc định, số được viết theo kiểu Việt Nam: 2,5 và 12.500. Bài tiếng Anh thì chọn `"en"`.
 
+**Biểu đồ cho bài trình bày** (`vcci-slides`) có chữ, đường nét to gấp đôi, khổ 10,4 × 5,5 inch. Python: `vcci.use(slides=True)`. R: `vcci_setup()` tự nhận ra trong tài liệu Quarto; vẽ riêng thì gọi `vcci_setup(slides = TRUE)`. Stata: thêm `scale(1.6) xsize(10.4) ysize(5.5)` vào lệnh vẽ.
+
 ## Python (matplotlib)
 
 ```python

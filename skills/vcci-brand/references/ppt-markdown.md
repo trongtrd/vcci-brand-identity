@@ -26,7 +26,7 @@ end: true                                                # false = không có sl
 Dòng phụ đề (tùy chọn), ví dụ tiếng Anh hoặc câu hỏi của phần này.
 ```
 
-Script tự ghi "PHẦN 1 / 3" và đặt cung vàng trên họa tiết trống đúng vị trí của phần đó (`{number=A}` để đổi thành "PHẦN A"). Slide chuyển chương có hiệu ứng Fade và không có hero icon; `{icon=…}` trong file cũ được bỏ qua.
+Script tự ghi "PHẦN 1 / 3" và đặt cung vàng bao ngoài họa tiết trống đúng vị trí của phần đó (`{number=A}` để đổi thành "PHẦN A"). Slide chuyển chương có hiệu ứng Fade và không có hero icon; `{icon=…}` trong file cũ được bỏ qua.
 
 ## Slide nội dung
 

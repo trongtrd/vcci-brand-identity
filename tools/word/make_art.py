@@ -19,18 +19,18 @@ def render(name, w, h, body, transparent=False):
     BA.env.run_edge(args + ['file:///' + html.replace(os.sep, '/')])
     print(name)
 
-def ring_svg(size, c, g, w, op, gop, style):
+def ring_svg(size, c, w, op, style):      # the drum of the logo in outline; w and size in units of the 600-unit box
     return (f'<svg viewBox="-300 -300 600 600" style="position:absolute;width:{size}px;height:{size}px;{style}">'
-            f'{BA.drum(c, g, w, op, gop)}</svg>')
+            f'{BA.drum(c, w, op)}</svg>')
 
 B, GOLD, PAPER = BA.BLUE, BA.GOLD, BA.PAPER
 split = round(178 * MM)   # blue field starts 178 mm from top
 
-# 1. Report cover: paper top, VCCI Blue field below with drum-ring line art; one gold rule.
+# 1. Report cover: paper top, VCCI Blue field below with the drum of the logo in outline; one gold rule.
 render('cover.png', A4W, A4H,
        f'<div style="position:absolute;inset:0;background:{PAPER}"></div>'
        f'<div style="position:absolute;left:0;right:0;top:{split}px;bottom:0;background:linear-gradient(160deg,#2B4FA0,#1E3D86);overflow:hidden">'
-       + ring_svg(round(250 * MM), '#fff', GOLD, .55, .16, .55, f'right:{round(-62*MM)}px;top:{round(-40*MM)}px') +
+       + ring_svg(round(250 * MM), '#fff', .5, .22, f'left:{round(105*MM)}px;top:{round(-40*MM)}px') +
        f'</div><div style="position:absolute;left:{round(22*MM)}px;top:{split + round(20*MM)}px;width:{round(16*MM)}px;height:{round(.9*MM)}px;background:{GOLD}"></div>')
 
 # 2. Back cover: full blue with a Paper plate carrying the logo (logo never sits directly on blue).
@@ -38,15 +38,15 @@ pw = round(166 * MM); ph = round(70 * MM); px = round(22 * MM); py = round(200 *
 lw = round(70 * MM); pad = round(lw / 3.3217 * 0.262)
 render('back.png', A4W, A4H,
        f'<div style="position:absolute;inset:0;background:linear-gradient(160deg,#2B4FA0,#1E3D86);overflow:hidden">'
-       + ring_svg(round(300 * MM), '#fff', GOLD, .5, .13, .45, f'left:{round(-40*MM)}px;top:{round(-60*MM)}px') +
+       + ring_svg(round(300 * MM), '#fff', .45, .2, f'left:{round(-40*MM)}px;top:{round(-60*MM)}px') +
        f'</div><div style="position:absolute;left:{px}px;top:{py}px;width:{pw}px;height:{ph}px;background:{PAPER};border-radius:{round(1*MM)}px"></div>'
        f'<img src="{LOGO}" style="position:absolute;left:{px + pad + round(8*MM)}px;top:{py + round(10*MM)}px;width:{lw}px">')
 
-# 3. Letterhead watermark: faint drum ring, bottom-right corner (transparent PNG, 90 x 90 mm).
+# 3. Letterhead watermark: faint drum, bottom-right corner (transparent PNG, 90 x 90 mm).
 s = round(90 * MM)
-render('watermark.png', s, s, ring_svg(round(140 * MM), B, B, .9, .10, .10, f'left:0;top:0'), transparent=True)
+render('watermark.png', s, s, ring_svg(round(140 * MM), B, .7, .13, f'left:0;top:0'), transparent=True)
 
-# 4. Invitation footer band: 210 x 30 mm, blue with drum-dot field and a gold rule.
+# 4. Invitation footer band: 210 x 30 mm, blue with a dot field and a gold rule.
 bw, bh = A4W, round(30 * MM)
 dots = BA.dot_field(bw, bh * 3)
 render('band.png', bw, bh,

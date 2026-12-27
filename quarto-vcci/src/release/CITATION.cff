@@ -4,12 +4,12 @@ title: "vcci-quarto: Mẫu tài liệu VCCI cho Quarto"
 type: software
 authors:
   - name: "Trương Đức Trọng"
-version: "1.0.1"
-date-released: "2026-12-26"
+version: "1.1.0"
+date-released: "2026-12-27"
 repository-code: "https://github.com/trongtrd/vcci-quarto"
 url: "https://github.com/trongtrd/vcci-quarto"
 license: MIT
-abstract: "Mẫu Quarto phi chính thức cho báo cáo, working paper và tờ trình theo bộ nhận diện thương hiệu VCCI, xuất PDF khổ A4 (Typst) và Word, kèm theme biểu đồ cho matplotlib, ggplot2 và Stata. Làm phi thương mại, để phục vụ công việc."
+abstract: "Mẫu Quarto phi chính thức cho báo cáo, working paper, tờ trình (PDF khổ A4 và Word) và bài trình bày (Reveal.js) theo bộ nhận diện thương hiệu VCCI, kèm theme biểu đồ cho matplotlib, ggplot2 và Stata. Làm phi thương mại, để phục vụ công việc."
 keywords:
   - Quarto
   - Typst

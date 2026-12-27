@@ -1,0 +1,82 @@
+---
+title: "Slide cố tình lỗi"
+footer: "Chân trang"
+format:
+  vcci-slides-revealjs:
+    html-math-method: mathjax
+test:
+  formats: [vcci-slides-revealjs]
+  pages: [5, 5]
+  qr: https://vcci.com.vn
+  expect-fail:
+    - needs no network
+    - QR code reads as its address
+    - only brand fonts
+    - "projector: no text off the slide"
+    - "projector: nothing runs into the source line"
+    - "projector: all text in the brand fonts"
+    - "projector: the gold arc marks the current part"
+    - "projector: each code step shows its own chart"
+    - "projector: no footer on the cover"
+    - "projector: no text cut off by its box"
+    - "phone: no text off the slide"
+    - "phone: text at least 10 px high"
+---
+
+# Phần thứ nhất
+
+```{=html}
+<script>document.querySelectorAll('.slides .drum-arc path').forEach(p => p.classList.add('other'))</script>
+<style>.reveal:has(section.vcci-cover.present) .footer { display: block !important; }</style>
+```
+
+## Quá nhiều chữ
+
+- Ý 1
+- Ý 2
+- Ý 3
+- Ý 4
+- Ý 5
+- Ý 6
+- Ý 7
+- Ý 8
+- Ý 9
+- Ý 10
+- Ý 11
+- Ý 12
+- Ý 13
+- Ý 14
+
+[Chữ ra khỏi mép slide]{style="position:absolute; right:-60px; top:300px"}
+
+::: source
+Nguồn: danh sách chạy qua dòng này.
+:::
+
+## Font lạ và chữ quá nhỏ
+
+[Chữ này dùng font Georgia.]{style="font-family: Georgia, serif"}
+
+[Chữ này quá nhỏ trên điện thoại.]{style="font-size: 12px"}
+
+[Chữ này dài hơn khung.]{style="display: inline-block; width: 60px; overflow: hidden; white-space: nowrap"}
+
+$$x = 1$$
+
+## Thiếu biểu đồ cho bước mã thứ ba {.closing}
+
+::: code-steps
+```{.r code-line-numbers="1|2|3"}
+a <- 1
+b <- 2
+c <- 3
+```
+
+Biểu đồ một
+
+Biểu đồ hai
+:::
+
+::: {.contact qr="https://vcci.com.vn/dia-chi-khac"}
+vcci.com.vn
+:::

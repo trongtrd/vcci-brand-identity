@@ -2,6 +2,15 @@
 
 Đánh số theo [SemVer](https://semver.org/lang/vi/): bản vá (1.0.x) sửa lỗi, không đổi bố cục; bản phụ (1.x.0) thêm tùy chọn hoặc định dạng; bản chính (x.0.0) đổi khóa YAML hoặc bố cục.
 
+## 1.1.0 (27/12/2026)
+
+Thêm định dạng thứ tư. Bìa báo cáo đổi họa tiết; nội dung và khóa YAML của ba định dạng cũ không đổi.
+
+- **Bài trình bày `vcci-slides`** (Reveal.js): một file HTML tự mang font, trình chiếu không cần mạng, xuất được PDF có số trang. Có bìa và trang mở đầu phần với trống đồng, thẻ số liệu, biểu đồ kèm nhận xét, biểu đồ dựng dần theo dòng mã, slide kết có mã QR. Tự xếp lại trên điện thoại và máy tính bảng dựng đứng. Mẫu: `slides.qmd`.
+- **Theme biểu đồ** có cỡ chữ cho slide: `vcci.use(slides=True)` trong Python; `vcci_setup()` trong R tự nhận ra bài trình bày.
+- **Họa tiết trống đồng trên bìa báo cáo** (PDF và Word) nay lấy nguyên đường nét từ trống trong logo VCCI. Họa tiết cũ là hình tự vẽ, có chi tiết không đúng với trống Đông Sơn. Nên dựng lại báo cáo trước khi phát hành hoặc in lại.
+- Sửa lỗi họa tiết trên bìa PDF bị cắt ngang ở nửa dưới khối xanh.
+
 ## 1.0.1 (26/12/2026)
 
 Bản vá lỗi và tài liệu. Bố cục và khóa YAML không đổi so với 1.0.0.
