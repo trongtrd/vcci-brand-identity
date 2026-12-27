@@ -444,3 +444,4 @@ Mỗi bước kết thúc bằng một lần bạn duyệt. Không chuyển bư�
 - Sửa nhãn "KHẨN" của tờ trình: Typst 0.15 (Quarto 1.10) đặt khung theo chân chữ bên trong, Typst 0.14 theo mép dưới khung, nên nhãn tụt xuống. Nay xếp bằng `grid`; hai bản Quarto cho kết quả trùng từng điểm ảnh với bản đã duyệt tháng 10.
 - Ảnh chuẩn mới cho 11 tài liệu (48 trang), chủ dự án duyệt. So với bản tháng 10 vẽ bằng cùng một Poppler, 15 trang khác: 6 trang bìa do hoa văn mới, 9 trang chỉ khác vạch màu cạnh hộp hoặc đường kẻ mảnh do Quarto 1.10.
 - Chạy đầy đủ trên bản dựng 1.1.1 (Word thật, R, Stata): 573/573 đạt.
+- Cài từ GitHub `@v1.1.1` và dựng mọi mẫu: 15/15 đạt. Tờ trình mẫu dựng từ bản cài đó bằng Quarto 1.9 và 1.10 trùng từng điểm ảnh với `examples/memo.pdf`, nên các file mẫu giữ nguyên.
